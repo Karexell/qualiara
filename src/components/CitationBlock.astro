@@ -1,0 +1,70 @@
+---
+interface Props {
+  apa: string;
+  bibtex: string;
+  title?: string;
+}
+
+const { apa, bibtex, title = 'How to cite' } = Astro.props;
+---
+
+<div class="border border-line">
+  <div
+    class="border-b border-line bg-[#f5f5f1] px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
+  >
+    {title}
+  </div>
+  <div class="divide-y divide-line">
+    <div class="p-5">
+      <div class="mb-2 flex items-center justify-between gap-4">
+        <span class="meta-label">APA</span>
+        <button type="button" class="btn-sharp-outline px-3 py-1.5 text-[10px]" data-copy data-copy-text={apa}>
+          Copy
+        </button>
+      </div>
+      <p class="font-reading text-sm leading-relaxed">{apa}</p>
+    </div>
+    <div class="p-5">
+      <div class="mb-2 flex items-center justify-between gap-4">
+        <span class="meta-label">BibTeX</span>
+        <button type="button" class="btn-sharp-outline px-3 py-1.5 text-[10px]" data-copy data-copy-text={bibtex}>
+          Copy
+        </button>
+      </div>
+     <pre class="overflow-x-auto font-mono text-xs leading-relaxed">{bibtex}</pre>
+    </div>
+  </div>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('button[data-copy]');
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', async () => {
+      const text = button.getAttribute('data-copy-text') ?? '';
+      const original = button.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied';
+      } catch {
+        // Fallback for non-secure contexts.
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Copy failed';
+        }
+        textarea.remove();
+      }
+      window.setTimeout(() => {
+        button.textContent = original;
+      }, 1600);
+    });
+  });
+</script>

@@ -1,0 +1,29 @@
+---
+import { SITE } from '../consts';
+
+interface Props {
+  src?: string;
+  alt?: string;
+  fallback?: string;
+}
+
+const {
+  src = SITE.heroImage,
+  fallback = '/hero/landing-page-image.jpg',
+  alt = SITE.heroImageAlt,
+} = Astro.props;
+---
+
+<div class="w-full border-b border-line bg-accent">
+  <picture>
+    <source srcset={src} type="image/webp" />
+    <img
+      src={fallback}
+      alt={alt}
+      class="h-[44vh] min-h-[280px] max-h-[560px] w-full object-cover md:h-[56vh]"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    />
+  </picture>
+</div>

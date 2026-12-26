@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Longform from '../../layouts/Longform.astro';
+
+export const getStaticPaths = (async () => {
+  const essays = await getCollection('essays');
+  return essays.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Longform entry={entry}>
+  <Content />
+</Longform>

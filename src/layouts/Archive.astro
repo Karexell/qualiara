@@ -1,0 +1,86 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import Base from './Base.astro';
+import MetadataGrid from '../components/MetadataGrid.astro';
+import QualiarasTake from '../components/QualiarasTake.astro';
+import Toc from '../components/Toc.astro';
+
+interface Props {
+  entry: CollectionEntry<'papers'>;
+  headings: MarkdownHeading[];
+}
+
+const { entry, headings } = Astro.props;
+const { data } = entry;
+---
+
+<Base title={data.title} description={data.abstract}>
+  <article>
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="border-b border-line py-12">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+          <span class="font-mono text-[11px] tracking-widest text-muted">
+            {data.qualId}
+          </span>
+          <span class="tag-mono">Curated Paper</span>
+          <span class="tag-mono">{data.source}</span>
+        </div>
+        <h1 class="max-w-4xl font-serif text-3xl font-bold leading-tight md:text-5xl">
+          {data.title}
+        </h1>
+      </div>
+
+      <MetadataGrid
+        authors={data.authors}
+        affiliations={data.affiliations}
+        publishedDate={data.publishedDate}
+        source={data.source}
+        doi={data.doi}
+        qualId={data.qualId}
+      />
+    </div>
+
+    <div
+      class="mx-auto grid max-w-6xl grid-cols-1 gap-x-14 px-6 py-14 lg:grid-cols-[15rem_minmax(0,1fr)]"
+    >
+      <aside class="hidden lg:block">
+        <div class="sticky top-8">
+          <Toc headings={headings} />
+        </div>
+      </aside>
+
+      <div class="prose-qualiara min-w-0">
+        <QualiarasTake text={data.qualiarasTake} />
+
+        <slot />
+
+        <hr />
+
+        <h2 id="original-source">Original Source</h2>
+        <p>
+          This entry is a Qualiara curation of an open-access publication. The
+          full text, figures, and peer-review record remain at the original
+          source.
+        </p>
+        <p>
+          <a
+            href={data.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-sharp no-underline"
+          >
+            Read Full Paper at Source / DOI &rarr;
+          </a>
+        </p>
+        {
+          data.doi && (
+            <p class="font-mono text-xs text-muted">
+              DOI: <span class="break-all">{data.doi}</span>
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </article>
+</Base>

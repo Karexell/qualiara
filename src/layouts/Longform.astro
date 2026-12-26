@@ -1,0 +1,65 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import { formatDate, readingTime, countWords } from '../utils/format';
+
+interface Props {
+  entry: CollectionEntry<'essays'>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const minutes = entry.body ? readingTime(countWords(entry.body)) : 1;
+---
+
+<Base title={data.title} description={data.excerpt}>
+  <article class="mx-auto max-w-6xl px-6">
+    <div class="border-b border-line py-12">
+      <div class="mb-4 flex flex-wrap items-center gap-3">
+        <span class="font-mono text-[11px] tracking-widest text-muted">
+          {data.qualId}
+        </span>
+        <span class="tag-mono">{data.category}</span>
+        <span class="font-mono text-[11px] text-muted">
+          {minutes} min read
+        </span>
+      </div>
+      <h1 class="max-w-4xl font-serif text-3xl font-bold leading-tight md:text-5xl">
+        {data.title}
+      </h1>
+      <p class="mt-6 max-w-2xl font-reading text-lg leading-relaxed text-muted">
+        {data.excerpt}
+      </p>
+      <div class="mt-6 font-mono text-[11px] text-muted">
+        Qualiara Research Group &middot; {formatDate(data.publishedDate)}
+      </div>
+    </div>
+
+    <div class="longform-grid prose-qualiara py-14">
+      <slot />
+    </div>
+
+    <div
+      class="flex flex-col gap-4 border-t border-line py-8 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div class="flex flex-wrap gap-3">
+        <button type="button" class="btn-sharp no-print" data-print>
+          Download PDF
+        </button>
+        <a href="/essays" class="btn-sharp-outline no-print">
+          Back to Essays
+        </a>
+      </div>
+      <p class="font-mono text-[11px] text-muted">
+        Published under CC BY 4.0 &middot; {data.qualId}
+      </p>
+    </div>
+  </article>
+</Base>
+
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>('[data-print]');
+  printButton?.addEventListener('click', () => {
+    window.print();
+  });
+</script>

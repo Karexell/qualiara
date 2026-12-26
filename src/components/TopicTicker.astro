@@ -1,0 +1,24 @@
+---
+import { TOPIC_TAGS } from '../consts';
+
+// Duplicated once for a seamless -50% loop.
+const loop = [...TOPIC_TAGS, ...TOPIC_TAGS];
+---
+
+<div
+  class="ticker overflow-hidden border-b border-line bg-paper py-3"
+  aria-label="Research topics and source partners"
+>
+  <div class="ticker-track items-center">
+    {
+      loop.map((tag) => (
+        <span class="flex items-center">
+          <span class="px-6 font-mono text-[11px] tracking-[0.2em] text-muted">
+            {tag}
+          </span>
+          <span class="text-muted">•</span>
+        </span>
+      ))
+    }
+  </div>
+</div>

@@ -1,0 +1,69 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{
+  items.length > 0 && (
+    <nav aria-label="Table of contents">
+      <div class="meta-label mb-4">Contents</div>
+      <ul class="border-l border-line">
+        {items.map((h) => (
+          <li class={h.depth === 3 ? 'ml-4' : ''}>
+            <a
+              href={`#${h.slug}`}
+              class="toc-link"
+              data-toc-target={h.slug}
+            >
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<script>
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('a[data-toc-target]'),
+  );
+
+  if (links.length > 0) {
+    const byId = new Map(
+      links.map((link) => [link.dataset.tocTarget, link]),
+    );
+    const sections = links
+      .map((link) => document.getElementById(link.dataset.tocTarget as string))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const setActive = (id: string) => {
+      links.forEach((link) => link.classList.remove('toc-active'));
+      byId.get(id)?.classList.add('toc-active');
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-15% 0px -75% 0px', threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+</script>

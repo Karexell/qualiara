@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EssayCard from '../../components/EssayCard.astro';
+
+const essays = (await getCollection('essays')).sort(
+  (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf(),
+);
+
+const categories = ['Editorial', 'Thought Experiment', 'Topic Primer'] as const;
+---
+
+<Base
+  title="Essays & Insights"
+  description="Original analytical essays from the Qualiara Research Group — editorials, thought experiments, and topic primers."
+>
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="border-b border-line py-12">
+      <div class="meta-label mb-4">Essays &amp; Insights</div>
+      <h1 class="max-w-4xl font-serif text-3xl font-bold leading-tight md:text-5xl">
+        Original analysis from the Qualiara Research Group.
+      </h1>
+      <p class="mt-6 max-w-2xl font-reading text-lg leading-relaxed text-muted">
+        Long-form essays published under our institutional identity: editorial
+        positions, philosophical thought experiments, and primers on the
+        concepts our archive depends on. All work is released open access under
+        CC BY 4.0.
+      </p>
+      <div class="mt-6 font-mono text-[11px] text-muted">
+        {essays.length} essays &middot; open access
+      </div>
+    </div>
+
+    {
+      categories.map((category) => {
+        const items = essays.filter((e) => e.data.category === category);
+        if (items.length === 0) return null;
+        return (
+          <section class="py-12">
+            <h2 class="mb-6 border-b border-line pb-3 font-serif text-xl font-bold">
+              {category}
+            </h2>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {items.map((entry) => (
+                <EssayCard entry={entry} />
+              ))}
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
+</Base>

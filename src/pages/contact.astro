@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../consts';
+
+const guidelines = [
+  {
+    title: 'What we curate',
+    body: 'Open-access empirical or theoretical work bearing on consciousness, cognition, or subjective experience in biological and synthetic systems. arXiv preprints, open journal articles, and institutional publications are all welcome.',
+  },
+  {
+    title: 'What we publish',
+    body: 'Original analytical essays in three categories: Editorials, Thought Experiments, and Topic Primers. Submissions should be long-form argument, not reportage, and should observe our evidential-tier labelling.',
+  },
+  {
+    title: 'What we decline',
+    body: 'Claims of machine sentience unsupported by structural evidence; work that is not openly accessible; and submissions whose argument depends on uncited empirical assertion.',
+  },
+  {
+    title: 'Review timeline',
+    body: 'Editorial review is deliberately slow. Expect an acknowledgment within seven days and a substantive decision within eight weeks. All accepted work is released under CC BY 4.0.',
+  },
+];
+---
+
+<Base
+  title="Contact & Submissions"
+  description="Submission guidelines for researchers wishing to suggest papers for curation or submit analytical essays to Qualiara."
+>
+  <div class="mx-auto max-w-3xl px-6">
+    <div class="border-b border-line py-14">
+      <div class="meta-label mb-4">Contact &amp; Submissions</div>
+      <h1 class="font-serif text-3xl font-bold leading-tight md:text-5xl">
+        Submissions and correspondence.
+      </h1>
+      <p class="mt-6 font-reading text-lg leading-relaxed text-muted">
+        Qualiara does not run an interactive submission portal. Proposals are
+        handled by the editorial group directly, by correspondence. The
+        guidelines below describe what we accept and how to reach us.
+      </p>
+      <div class="mt-8">
+        <a href={`mailto:${SITE.email}?subject=Qualiara%20Submission`} class="btn-sharp">
+          Write to the Editorial Group
+        </a>
+      </div>
+    </div>
+
+    <section class="py-14">
+      <h2 class="font-serif text-2xl font-bold">Submission Guidelines</h2>
+      <div class="mt-8 divide-y divide-line border-t border-line">
+        {
+          guidelines.map((item) => (
+            <div class="py-7">
+              <h3 class="font-serif text-lg font-bold leading-snug">
+                {item.title}
+              </h3>
+              <p class="mt-3 font-reading leading-relaxed text-muted">
+                {item.body}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="border-t border-line py-14">
+      <h2 class="font-serif text-2xl font-bold">Channels</h2>
+      <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <a
+          href={`mailto:${SITE.email}`}
+          class="border border-line p-6 transition-colors hover:bg-[#f5f5f1]"
+        >
+          <div class="meta-label mb-2">Editorial Email</div>
+          <div class="font-mono text-sm break-all">{SITE.email}</div>
+        </a>
+        <div class="space-y-6">
+          <a
+            href={SITE.social.x}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block border border-line p-6 transition-colors hover:bg-[#f5f5f1]"
+          >
+            <div class="meta-label mb-2">X / Twitter</div>
+            <div class="font-mono text-sm">@qualiara</div>
+          </a>
+        </div>
+      </div>
+      <a
+        href={SITE.social.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-6 block border border-line p-6 transition-colors hover:bg-[#f5f5f1]"
+      >
+        <div class="meta-label mb-2">LinkedIn</div>
+        <div class="font-mono text-sm">Qualiara Research Group</div>
+      </a>
+    </section>
+  </div>
+</Base>

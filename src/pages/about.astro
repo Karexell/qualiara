@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import CitationBlock from '../components/CitationBlock.astro';
+import { SITE } from '../consts';
+
+const apa = `Qualiara Research Group. (2026). Qualiara: A research institution on synthetic intelligence and human consciousness. https://qualiara.org`;
+
+const bibtex = `@misc{qualiara2026,
+  title        = {Qualiara: A Research Institution on Synthetic Intelligence and Human Consciousness},
+  author       = {{Qualiara Research Group}},
+  year         = {2026},
+  howpublished = {\\url{https://qualiara.org}},
+  note         = {Licensed under CC BY 4.0}
+}`;
+---
+
+<Base
+  title="About & Open Science"
+  description="Qualiara is an independent, digital-first research platform committed to open access and CC BY 4.0."
+>
+  <div class="mx-auto max-w-3xl px-6">
+    <div class="border-b border-line py-14">
+      <div class="meta-label mb-4">About</div>
+      <h1 class="font-serif text-3xl font-bold leading-tight md:text-5xl">
+        An independent, digital-first research platform.
+      </h1>
+      <p class="mt-6 font-reading text-lg leading-relaxed text-muted">
+        Qualiara is an online-only institution at the intersection of artificial
+        intelligence, philosophy of mind, cognitive neuroscience, and synthetic
+        qualia. We curate open-access research, publish original analytical
+        essays, and maintain a public record of how claims about machine
+        consciousness are — and are not — supported.
+      </p>
+    </div>
+
+    <section class="py-14">
+      <h2 class="font-serif text-2xl font-bold">Commitment to Open Science</h2>
+      <p class="mt-6 font-reading leading-relaxed">
+        Placeholder copy. Everything Qualiara publishes is available without a
+        paywall, without a registration wall, and without an institutional
+        subscription. Our curated entries link to the original source, which
+        remains under its authors' chosen licence; our own essays, primers, and
+        editorial positions are released under the Creative Commons Attribution
+        4.0 International licence (
+        <a
+          href={SITE.licenseUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="border-b border-ink">CC BY 4.0</a
+        >).
+      </p>
+      <p class="mt-5 font-reading leading-relaxed">
+        Reuse, redistribution, and adaptation are encouraged, including
+        commercially, provided attribution is given. Suggested citation formats
+        are provided below.
+      </p>
+    </section>
+
+    <section class="border-t border-line py-14">
+      <h2 class="font-serif text-2xl font-bold">How to Cite Qualiara</h2>
+      <p class="mt-4 font-reading leading-relaxed text-muted">
+        Reference the platform as a whole with the block below. Individual essays
+        and curated papers carry their own identifiers
+        (<span class="font-mono text-sm">QUAL-ESSAY-NNN</span>,
+        <span class="font-mono text-sm">QUAL-YYYY-NNN</span>) on each entry.
+      </p>
+      <div class="mt-8">
+        <CitationBlock apa={apa} bibtex={bibtex} />
+      </div>
+    </section>
+
+    <section class="border-t border-line py-14">
+      <h2 class="font-serif text-2xl font-bold">Editorial Standards</h2>
+      <ul class="mt-6 space-y-4 border-l border-line">
+        <li class="pl-6 font-reading leading-relaxed">
+          <strong>Labelled evidential tiers.</strong> Every claim we publish is
+          marked functional, structural, or phenomenal.
+        </li>
+        <li class="pl-6 font-reading leading-relaxed">
+          <strong>Curated, not rewritten.</strong> External papers remain at
+          their source; we add context, never a substitute.
+        </li>
+        <li class="pl-6 font-reading leading-relaxed">
+          <strong>Corrections are public.</strong> Errata stay visible beside the
+          entries they amend.
+        </li>
+        <li class="pl-6 font-reading leading-relaxed">
+          <strong>No phenomenal hype.</strong> We decline to publish claims of
+          machine sentience unsupported by structural evidence.
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,54 @@
+---
+import { formatDate } from '../utils/format';
+
+interface Props {
+  authors: string[];
+  affiliations: string[];
+  publishedDate: Date;
+  source: string;
+  doi?: string;
+  qualId: string;
+}
+
+const {
+  authors,
+  affiliations,
+  publishedDate,
+  source,
+  doi,
+  qualId,
+} = Astro.props;
+---
+
+<div class="grid grid-cols-2 border-l border-t border-line md:grid-cols-4">
+  <div class="border-r border-b border-line p-5">
+    <div class="meta-label mb-2">Authors</div>
+    <div class="font-mono text-sm leading-relaxed">{authors.join('; ')}</div>
+  </div>
+  <div class="border-r border-b border-line p-5">
+    <div class="meta-label mb-2">Affiliations</div>
+    <div class="font-mono text-sm leading-relaxed">
+      {affiliations.join('; ')}
+    </div>
+  </div>
+  <div class="border-r border-b border-line p-5">
+    <div class="meta-label mb-2">Published</div>
+    <div class="font-mono text-sm leading-relaxed">
+      {formatDate(publishedDate)}
+    </div>
+    <div class="mt-1 font-mono text-[11px] text-muted">Source: {source}</div>
+  </div>
+  <div class="border-r border-b border-line p-5">
+    <div class="meta-label mb-2">DOI / QUAL-ID</div>
+    {
+      doi ? (
+        <div class="font-mono text-sm leading-relaxed break-all">{doi}</div>
+      ) : (
+        <div class="font-mono text-sm leading-relaxed text-muted">
+          [DOI placeholder]
+        </div>
+      )
+    }
+    <div class="mt-1 font-mono text-[11px] text-muted">{qualId}</div>
+  </div>
+</div>

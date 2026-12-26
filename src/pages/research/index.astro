@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PaperCard from '../../components/PaperCard.astro';
+
+const papers = (await getCollection('papers')).sort(
+  (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf(),
+);
+---
+
+<Base
+  title="Research Archive"
+  description="Curated open-access papers on consciousness, cognition, and synthetic minds — with Qualiara's editorial insight."
+>
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="border-b border-line py-12">
+      <div class="meta-label mb-4">Research Archive</div>
+      <h1 class="max-w-4xl font-serif text-3xl font-bold leading-tight md:text-5xl">
+        Curated open-access research on consciousness and machine minds.
+      </h1>
+      <p class="mt-6 max-w-2xl font-reading text-lg leading-relaxed text-muted">
+        Each entry is an external, open-access publication selected by our
+        editorial group, accompanied by a Qualiara &ldquo;take&rdquo; explaining
+        its relevance to the study of subjective experience. Full texts remain
+        at the original source under their respective licences.
+      </p>
+      <div class="mt-6 font-mono text-[11px] text-muted">
+        {papers.length} entries &middot; updated regularly
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 py-12 md:grid-cols-2">
+      {papers.map((entry) => <PaperCard entry={entry} />)}
+    </div>
+  </div>
+</Base>

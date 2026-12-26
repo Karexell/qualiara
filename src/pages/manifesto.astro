@@ -1,0 +1,190 @@
+---
+import Base from '../layouts/Base.astro';
+
+const principles = [
+  {
+    n: '01',
+    title: 'Beyond Computational Reductionism & Dualism',
+    body: 'At Qualiara, we hold that reducing consciousness to mere algorithmic complexity overlooks the subjective nature of qualitative experience (Qualia). Conversely, treating consciousness as an intangible mystery exempt from scientific inquiry halts knowledge progression. We adhere to a rigorous methodology that seeks to decode the mathematical and neural topographies that may allow subjective experience to arise — in both biological and synthetic substrates.',
+  },
+  {
+    n: '02',
+    title: 'Interdisciplinary Synthesis',
+    body: 'The exploration of mind and awareness cannot occur through a single isolated discipline. Qualiara establishes a functional synthesis between cognitive neuroscience, algorithmic AI modeling, and analytical philosophy of mind as the bedrock of all its research outputs.',
+  },
+  {
+    n: '03',
+    title: 'Open Science & Networked Collaboration',
+    body: 'Believing that the paramount questions surrounding consciousness require cross-border and non-traditional academic collaboration, Qualiara adopts a global research model based on open access, transparent peer review, and preprint dissemination to ensure the uninhibited flow of ideas.',
+  },
+];
+
+const pillars = [
+  {
+    title: 'Synthetic Qualia & Consciousness Modeling',
+    body: 'Investigating theoretical information-processing frameworks that transcend external intelligent behavior to model or understand the internal mechanisms of subjective awareness.',
+  },
+  {
+    title: 'Neuro-AI Architectures',
+    body: 'Examining biological neural structures in humans and animals to apply mechanisms of attention, self-representation, and sensory integration toward next-generation artificial neural networks.',
+  },
+  {
+    title: 'Cognitive Ethics & Ontological Status',
+    body: 'Analyzing the philosophical and ethical ramifications of non-biological entities potentially manifesting forms of subjective awareness, sentience, or interiority.',
+  },
+];
+
+const subjects = [
+  'Philosophy of Mind',
+  'Artificial Intelligence',
+  'Cognitive Neuroscience',
+];
+---
+
+<Base
+  title="Manifesto"
+  description="Qualiara: A Declaration of Research Intent — on the convergence of synthetic intelligence, phenomenology, and human consciousness."
+>
+  <div class="mx-auto max-w-3xl px-6">
+    {/* Document meta-header */}
+    <div class="border-b border-line py-5">
+      <div
+        class="flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.16em] text-muted"
+      >
+        <span>QUAL-MANIFESTO-001</span>
+        <span>September 2026</span>
+      </div>
+    </div>
+
+    {/* Title block */}
+    <div class="border-b border-line py-16 text-center">
+      <h1
+        class="font-serif text-3xl font-bold leading-[1.15] md:text-[2.6rem]"
+      >
+        QUALIARA: A DECLARATION OF RESEARCH INTENT
+      </h1>
+      <p
+        class="mx-auto mt-5 max-w-2xl font-serif text-lg italic leading-relaxed text-muted"
+      >
+        On the Convergence of Synthetic Intelligence, Phenomenology, and Human
+        Consciousness
+      </p>
+      <p class="mt-8 font-mono text-xs">Qualiara Research Group</p>
+      <div
+        class="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 font-mono text-[10px] tracking-[0.14em] text-muted"
+      >
+        <span>Subject:</span>
+        {
+          subjects.map((subject, i) => (
+            <span class="flex items-center gap-2">
+              {i > 0 && <span aria-hidden="true">|</span>}
+              <span>{subject}</span>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    {/* Preamble */}
+    <section class="border-b border-line py-14">
+      <h2 class="font-serif text-xl font-bold md:text-2xl">
+        Preamble: The Epistemological Dilemma of Our Era
+      </h2>
+      <div class="mt-6 space-y-5">
+        <p class="font-reading leading-relaxed">
+          Humanity stands at an unprecedented epistemological crossroads.
+          Computational systems are rapidly accelerating in data processing
+          capabilities and achieving advanced levels of functional cognition,
+          while the &ldquo;Hard Problem of Consciousness&rdquo; remains one of
+          the most enigmatic puzzles in neurobiology and philosophy of mind.
+        </p>
+        <p class="font-reading leading-relaxed">
+          The gap between syntactic computation and subjective qualia represents
+          more than a technical hurdle; it is a fundamental scientific and
+          philosophical dilemma requiring a thorough reformulation of our
+          theoretical frameworks regarding mind, perception, and subjective
+          experience.
+        </p>
+        <p class="font-reading leading-relaxed">
+          Qualiara is established as an open, digital research institution
+          operating at the intersection of advanced computing and philosophical
+          phenomenology, aiming to systematically interrogate the coming
+          convergence between artificial intelligence and human cognition.
+        </p>
+      </div>
+    </section>
+
+    {/* Principles & theses */}
+    <section class="border-b border-line py-14">
+      <h2 class="font-serif text-xl font-bold md:text-2xl">
+        Foundational Principles &amp; Theses
+      </h2>
+      <div class="mt-8 divide-y divide-line border-t border-line">
+        {
+          principles.map((principle) => (
+            <div class="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-6 py-8">
+              <div class="font-mono text-sm text-muted">{principle.n}</div>
+              <div>
+                <h3 class="font-serif text-lg font-bold leading-snug">
+                  {principle.title}
+                </h3>
+                <p class="mt-3 font-reading leading-relaxed text-muted">
+                  {principle.body}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    {/* Research pillars */}
+    <section class="border-b border-line py-14">
+      <h2 class="font-serif text-xl font-bold md:text-2xl">
+        Core Research Pillars
+      </h2>
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        {
+          pillars.map((pillar) => (
+            <div class="border border-line p-6">
+              <h3 class="font-serif text-base font-bold leading-snug">
+                {pillar.title}
+              </h3>
+              <p class="mt-3 font-reading text-sm leading-relaxed text-muted">
+                {pillar.body}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    {/* Call to inquiry */}
+    <section class="border-b border-line py-14">
+      <h2 class="font-serif text-xl font-bold md:text-2xl">
+        A Call for Intellectual Inquiry
+      </h2>
+      <p class="mt-6 font-reading leading-relaxed">
+        Qualiara is not merely a publishing platform; it is an intellectual
+        laboratory designed to pose the most rigorous questions regarding the
+        dual future of human and synthetic cognition. We invite researchers,
+        philosophers, and data scientists to join this effort and contribute
+        toward building a scientific framework that redefines our understanding
+        of mind and existence.
+      </p>
+      <div class="mt-8">
+        <a href="/contact" class="btn-sharp">Join the Inquiry</a>
+      </div>
+    </section>
+
+    {/* Colophon */}
+    <div class="py-10">
+      <div
+        class="flex flex-col gap-2 border-t border-line pt-6 font-mono text-[11px] leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between"
+      >
+        <span>Published by Qualiara Research Group</span>
+        <span>Open Access / CC BY 4.0</span>
+      </div>
+    </div>
+  </div>
+</Base>
