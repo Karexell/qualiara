@@ -77,10 +77,15 @@ export default function rehypeMarginalia() {
           isFnHref(child.properties?.href)
         ) {
           const id = child.properties.href.slice(1);
+          const match = id.match(/fn-(\d+)$/);
+          const roman = match ? toRoman(Number(match[1])) : null;
+          if (roman) {
+            child.children = [{ type: 'text', value: roman }];
+          }
           if (definitions.has(id)) {
             const idx = tree.children.indexOf(block);
             if (idx !== -1) {
-              insertions.push({ host: tree, index: idx, id });
+              insertions.push({ host: tree, index: idx, id, roman });
             }
           }
         }
@@ -95,12 +100,13 @@ export default function rehypeMarginalia() {
     // in document order.
     insertions.sort((a, b) => a.index - b.index);
     let offset = 0;
-    for (const { host, index, id } of insertions) {
+    for (const { host, index, id, roman } of insertions) {
+      const asideChildren = prependRomanIndex(definitions.get(id), roman);
       host.children.splice(index + 1 + offset, 0, {
         type: 'element',
         tagName: 'aside',
         properties: { className: ['marginalia'], id: `marg-${id}` },
-        children: definitions.get(id),
+        children: asideChildren,
       });
       offset += 1;
     }
@@ -109,6 +115,58 @@ export default function rehypeMarginalia() {
     const secIdx = tree.children.indexOf(section);
     if (secIdx !== -1) tree.children.splice(secIdx, 1);
   };
+}
+
+const ROMAN_NUMERALS = [
+  [1000, 'M'],
+  [900, 'CM'],
+  [500, 'D'],
+  [400, 'CD'],
+  [100, 'C'],
+  [90, 'XC'],
+  [50, 'L'],
+  [40, 'XL'],
+  [10, 'X'],
+  [9, 'IX'],
+  [5, 'V'],
+  [4, 'IV'],
+  [1, 'I'],
+];
+
+function toRoman(value) {
+  let remaining = Math.floor(value);
+  if (!Number.isFinite(remaining) || remaining <= 0) return String(value);
+  let out = '';
+  for (const [n, sym] of ROMAN_NUMERALS) {
+    while (remaining >= n) {
+      out += sym;
+      remaining -= n;
+    }
+  }
+  return out;
+}
+
+function prependRomanIndex(children, roman) {
+  if (!roman || !Array.isArray(children)) return children;
+  const marker = {
+    type: 'element',
+    tagName: 'span',
+    properties: { className: ['marginalia-index'] },
+    children: [{ type: 'text', value: `${roman}.` }],
+  };
+  const next = children.map((child) => ({ ...child }));
+  const firstParagraphIdx = next.findIndex(
+    (child) => child.type === 'element' && child.tagName === 'p',
+  );
+  if (firstParagraphIdx !== -1) {
+    const p = next[firstParagraphIdx];
+    next[firstParagraphIdx] = {
+      ...p,
+      children: [marker, ...(p.children ?? [])],
+    };
+    return next;
+  }
+  return [marker, ...next];
 }
 
 function cloneWithoutBackrefs(children) {

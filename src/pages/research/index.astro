@@ -3,6 +3,7 @@ export const prerender = true;
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PaperCard from '../../components/PaperCard.astro';
+import { toRoman } from '../../utils/format';
 
 const papers = (await getCollection('papers')).sort(
   (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf(),
@@ -26,7 +27,7 @@ const papers = (await getCollection('papers')).sort(
         at the original source under their respective licences.
       </p>
       <div class="mt-6 font-mono text-[11px] text-muted">
-        {papers.length} entries &middot; updated regularly
+        {toRoman(papers.length)} {papers.length === 1 ? 'entry' : 'entries'} &middot; updated regularly
       </div>
     </div>
 

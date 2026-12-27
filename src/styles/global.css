@@ -191,7 +191,7 @@
   list-style: square;
 }
 .prose-qualiara ol {
-  list-style: decimal;
+  list-style: upper-roman;
 }
 .prose-qualiara li {
   margin-bottom: 0.55rem;
@@ -303,6 +303,11 @@
 }
 .marginalia p {
   margin: 0 0 0.5rem;
+}
+.marginalia-index {
+  color: var(--color-ink);
+  font-weight: 500;
+  margin-right: 0.35rem;
 }
 .marginalia a {
   border-bottom: 1px solid var(--color-muted);

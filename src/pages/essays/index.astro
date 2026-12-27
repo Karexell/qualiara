@@ -3,6 +3,7 @@ export const prerender = true;
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import EssayCard from '../../components/EssayCard.astro';
+import { toRoman } from '../../utils/format';
 
 const essays = (await getCollection('essays')).sort(
   (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf(),
@@ -28,7 +29,7 @@ const categories = ['Editorial', 'Thought Experiment', 'Topic Primer'] as const;
         CC BY 4.0.
       </p>
       <div class="mt-6 font-mono text-[11px] text-muted">
-        {essays.length} essays &middot; open access
+        {toRoman(essays.length)} {essays.length === 1 ? 'essay' : 'essays'} &middot; open access
       </div>
     </div>
 

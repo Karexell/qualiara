@@ -67,6 +67,22 @@ Qualiara is permanently light-themed. There is no dark mode and none is planned 
 
 No animation libraries. Hover effects are instant colour inversions (see §4.1). The only keyframe animation in the platform is the topic ticker marquee, which is paused on hover/focus and disabled entirely under `prefers-reduced-motion`. Do not add fade-ins, parallax, or transitions on layout properties.
 
+### 1.6 Roman numerals for all counting & enumeration
+
+All counting, ordinal, and enumeration numbers displayed in the interface and editorial structure must use **uppercase Roman numerals** (`I`, `II`, `III`, `IV`, `V`, `VI`, `VII`, …).
+
+- **Use Roman numerals for:**
+  - Archive and essay totals (e.g. `I entry`, `III essays`) via `toRoman()` in `src/utils/format.ts`
+  - Reading-time minute counts (e.g. `II min read`) via `toRoman()`
+  - Manifesto principles and indexed structural lists (`I`, `II`, `III`, not `01`, `02`, `03`)
+  - Numbered section headings inside papers and essays (`## I.`, `## II.`, `## III.`, …)
+  - Ordered lists (`<ol>` uses `list-style: upper-roman;` in `src/styles/global.css`)
+  - Footnote reference superscripts and marginalia index labels (handled automatically by `src/plugins/rehype-marginalia.js`)
+- **Keep Arabic numerals for:**
+  - Dates, calendar years, and timestamps (e.g. `December 23, 2026`, `1949`)
+  - Canonical identifiers, DOIs, URLs, and licence versions (`QUAL-2026-001`, `QUAL-ESSAY-001`, `QUAL-MANIFESTO-001`, `CC BY 4.0`, `EIM-1`)
+  - Empirical measurements, statistics, and technical quantities cited inside prose or tables (e.g. `15,000 messages`, `638,976 parameters`, `40%`)
+
 ---
 
 ## 2. Layout & Structural Blueprints
@@ -86,8 +102,8 @@ Used by `src/layouts/Archive.astro` on `/research/[id]`.
 │ TOC      │  Qualiara's Take (inverted header box)    │
 │ (left,   │                                           │
 │  15rem)  │  ## Abstract                              │
-│          │  ## 1. Background                         │
-│ mono,    │  ## 2. Methodology                        │
+│          │  ## I. Background                         │
+│ mono,    │  ## II. Methodology                       │
 │ scroll-  │  …                                        │
 │ spy)     │                                           │
 │          │  [ Read Full Paper at Source / DOI → ]    │
@@ -216,7 +232,7 @@ featured: false                     # set true for exactly ONE paper at a time
 
 Placeholder or reproduced abstract body.
 
-## 1. Section Title
+## I. Section Title
 ...
 ```
 
@@ -443,6 +459,7 @@ Before any entry goes live, confirm:
 - [ ] *Qualiara's Take* present on every curated paper
 - [ ] Evidential tier of every phenomenal claim is defensible (functional / structural / phenomenal)
 - [ ] Footnotes, if any, are real GFM footnotes (not hand-written asides)
+- [ ] All counting, section, list, principle, reading-time, and footnote numbers use uppercase Roman numerals (`I`, `II`, `III`, …)
 - [ ] `npm run build` passes with zero errors and warnings
 
 ---
@@ -459,3 +476,4 @@ Before any entry goes live, confirm:
 | Hand-written `<aside class="marginalia">` | GFM footnotes |
 | Editing files in `dist/` | Edit `src/`, rebuild |
 | Closed-access source links | Open-access only |
+| Arabic numerals for counting/enumeration (`01`, `## 1.`, decimal `<ol>`) | Uppercase Roman numerals (`I`, `II`, `III`, …) via `toRoman()` and `upper-roman` |

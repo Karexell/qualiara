@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDateShort, readingTime, countWords } from '../utils/format';
+import { formatDateShort, readingTime, countWords, toRoman } from '../utils/format';
 
 interface Props {
   entry: CollectionEntry<'essays'>;
@@ -22,7 +22,7 @@ const minutes = entry.body ? readingTime(countWords(entry.body)) : 1;
           {data.title}
         </span>
         <span class="mt-1 block font-mono text-[11px] text-muted">
-          {data.category} &middot; {minutes} min read
+          {data.category} &middot; {toRoman(minutes)} min read
         </span>
       </span>
       <span class="font-mono text-xs text-muted">
@@ -45,7 +45,7 @@ const minutes = entry.body ? readingTime(countWords(entry.body)) : 1;
         {data.excerpt}
       </p>
       <div class="mt-5 font-mono text-[11px] text-muted">
-        {minutes} min read &middot; {formatDateShort(data.publishedDate)}
+        {toRoman(minutes)} min read &middot; {formatDateShort(data.publishedDate)}
       </div>
     </a>
   )
