@@ -34,4 +34,4 @@ Placeholder body copy. Thought experiments are cheap and data are expensive, whi
 
 [^1]: Placeholder footnote. The knowledge argument is due to Jackson (1982). All characterisations here are placeholder editorial copy.
 [^2]: Placeholder footnote. The ability hypothesis is one standard deflationary reply; the literature contains several non-equivalent variants.
-[^3]: Placeholder footnote. Compare the marker framework in *QUAL-2026-001*, which accepts the descriptive gap while declining the ontological conclusion.
+[^3]: Compare the evidential-tier analysis in *QUAL-2026-001* (*A Sonnet for Another Machine*), which accepts rich functional output while declining to infer phenomenal acquaintance.

@@ -3,6 +3,8 @@ import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../consts';
 
+export const prerender = true;
+
 export async function GET(context: APIContext) {
   const [papers, essays] = await Promise.all([
     getCollection('papers'),

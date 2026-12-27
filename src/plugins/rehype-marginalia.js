@@ -29,7 +29,6 @@ export default function rehypeMarginalia() {
 
     // 1. Locate the trailing footnotes section.
     let section = null;
-    let sectionIndex = -1;
     for (let i = 0; i < tree.children.length; i++) {
       const child = tree.children[i];
       if (
@@ -38,7 +37,6 @@ export default function rehypeMarginalia() {
         classList(child).includes('footnotes')
       ) {
         section = child;
-        sectionIndex = i;
         break;
       }
     }
