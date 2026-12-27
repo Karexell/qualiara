@@ -1,0 +1,34 @@
+---
+export const prerender = true;
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Page Not Found"
+  description="The requested document could not be located in the Qualiara archive."
+>
+  <section class="mx-auto max-w-3xl px-6 py-24">
+    <div class="border border-line p-10 md:p-14">
+      <div class="meta-label mb-4">Archive Notice &middot; Entry Missing</div>
+      <div class="font-serif text-6xl font-bold leading-none md:text-8xl">
+        CDIV
+      </div>
+      <h1 class="mt-6 font-serif text-2xl font-bold leading-snug md:text-3xl">
+        This document is not in the archive.
+      </h1>
+      <p class="mt-4 max-w-xl font-reading text-lg leading-relaxed text-muted">
+        The requested URL may have been retired, renamed, or moved during an
+        editorial update. Use the quick index or return to one of the core
+        collections below.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/research" class="btn-sharp">Research Archive</a>
+        <a href="/essays" class="btn-sharp-outline">Essays</a>
+        <a href="/manifesto" class="btn-sharp-outline">Manifesto</a>
+        <button type="button" class="btn-sharp-outline" data-index-open>
+          Open Index
+        </button>
+      </div>
+    </div>
+  </section>
+</Base>

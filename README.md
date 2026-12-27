@@ -28,9 +28,9 @@ src/
 ├── styles/global.css        # design tokens, brutalist overrides, prose, print, ticker
 ├── plugins/rehype-marginalia.js   # GFM footnotes → right-margin asides
 ├── content/
-│   ├── config.ts            # collection schemas (QUAL-ID formats enforced)
-│   ├── papers/*.md          # curated external papers (QUAL-YYYY-NNN)
-│   └── essays/*.md          # original essays (QUAL-ESSAY-NNN)
+│   ├── config.ts            # collection schemas (R-I / E-I ID formats enforced)
+│   ├── papers/*.md          # curated external papers (R-I, R-II, …)
+│   └── essays/*.md          # original essays (E-I, E-II, …)
 ├── layouts/                 # Base, Archive (Distill.pub paper view), Longform (essays)
 ├── components/              # Navbar, Footer, HeroVisual, TopicTicker, cards,
 │                            # MetadataGrid, QualiarasTake, Toc, CitationBlock

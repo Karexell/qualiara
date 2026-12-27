@@ -5,17 +5,23 @@ import type { GetStaticPaths } from 'astro';
 import Longform from '../../layouts/Longform.astro';
 
 export const getStaticPaths = (async () => {
-  const essays = await getCollection('essays');
-  return essays.map((entry) => ({
+  const essays = (await getCollection('essays')).sort(
+    (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf(),
+  );
+  return essays.map((entry, idx) => ({
     params: { id: entry.id },
-    props: { entry },
+    props: {
+      entry,
+      prev: essays[idx + 1] ?? null,
+      next: essays[idx - 1] ?? null,
+    },
   }));
 }) satisfies GetStaticPaths;
 
-const { entry } = Astro.props;
+const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<Longform entry={entry}>
+<Longform entry={entry} prev={prev} next={next}>
   <Content />
 </Longform>

@@ -6,11 +6,11 @@ interface Props {
 const { text } = Astro.props;
 ---
 
-<div class="border border-line">
+<div class="qualiaras-take border border-line">
   <div
-    class="bg-accent px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-paper"
+    class="qualiaras-take-header bg-accent px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-paper"
   >
-    Qualiara&rsquo;s Take — Editorial Insight
+    Qualiara&rsquo;s Take: Editorial Note
   </div>
-  <div class="p-6 font-reading text-lg leading-relaxed">{text}</div>
+  <div class="qualiaras-take-body min-w-0 p-6 font-reading text-lg leading-relaxed break-words">{text}</div>
 </div>

@@ -29,7 +29,7 @@ export async function GET(context: APIContext) {
   ].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
 
   return rss({
-    title: `${SITE.name} — Research & Essays`,
+    title: `${SITE.name} | Research & Essays`,
     description: SITE.description,
     site: context.site ?? 'https://qualiara.org',
     items,

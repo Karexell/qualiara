@@ -42,6 +42,31 @@ export function toRoman(value: number): string {
   return result;
 }
 
+const ROMAN_VALUES: Record<string, number> = {
+  I: 1,
+  V: 5,
+  X: 10,
+  L: 50,
+  C: 100,
+  D: 500,
+  M: 1000,
+};
+
+/**
+ * Convert an archive identifier such as "R-IV" or "E-II" into its numeric
+ * sequence order so Roman numerals sort numerically instead of alphabetically.
+ */
+export function parseIdOrder(qualId: string): number {
+  const part = qualId.split('-').pop()?.toUpperCase() ?? '';
+  let total = 0;
+  for (let i = 0; i < part.length; i += 1) {
+    const curr = ROMAN_VALUES[part[i]] ?? 0;
+    const next = ROMAN_VALUES[part[i + 1]] ?? 0;
+    total += curr < next ? -curr : curr;
+  }
+  return total;
+}
+
 const formatter = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
   month: 'long',

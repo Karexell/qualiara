@@ -3,6 +3,8 @@ export const prerender = true;
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import EssayCard from '../../components/EssayCard.astro';
+import ViewSwitcher from '../../components/ViewSwitcher.astro';
+import SortControl from '../../components/SortControl.astro';
 import { toRoman } from '../../utils/format';
 
 const essays = (await getCollection('essays')).sort(
@@ -14,7 +16,7 @@ const categories = ['Editorial', 'Thought Experiment', 'Topic Primer'] as const;
 
 <Base
   title="Essays & Insights"
-  description="Original analytical essays from the Qualiara Research Group — editorials, thought experiments, and topic primers."
+  description="Original analytical essays from the Qualiara Research Group: editorials, thought experiments, and topic primers."
 >
   <div class="mx-auto max-w-6xl px-6">
     <div class="border-b border-line py-12">
@@ -28,28 +30,42 @@ const categories = ['Editorial', 'Thought Experiment', 'Topic Primer'] as const;
         concepts our archive depends on. All work is released open access under
         CC BY 4.0.
       </p>
-      <div class="mt-6 font-mono text-[11px] text-muted">
-        {toRoman(essays.length)} {essays.length === 1 ? 'essay' : 'essays'} &middot; open access
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="font-mono text-[11px] text-muted">
+          {toRoman(essays.length)} {essays.length === 1 ? 'essay' : 'essays'} &middot; open access
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <SortControl storageKey="qualiara_essays_sort" />
+          <ViewSwitcher storageKey="qualiara_essays_view" />
+        </div>
       </div>
     </div>
 
-    {
-      categories.map((category) => {
-        const items = essays.filter((e) => e.data.category === category);
-        if (items.length === 0) return null;
-        return (
-          <section class="py-12">
-            <h2 class="mb-6 border-b border-line pb-3 font-serif text-xl font-bold">
-              {category}
-            </h2>
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {items.map((entry) => (
-                <EssayCard entry={entry} />
-              ))}
-            </div>
-          </section>
-        );
-      })
-    }
+    <div data-view-panel="grid">
+      {
+        categories.map((category) => {
+          const items = essays.filter((e) => e.data.category === category);
+          if (items.length === 0) return null;
+          return (
+            <section class="py-12">
+              <h2 class="mb-6 border-b border-line pb-3 font-serif text-xl font-bold">
+                {category}
+              </h2>
+              <div data-sort-container class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {items.map((entry) => (
+                  <EssayCard entry={entry} variant="card" />
+                ))}
+              </div>
+            </section>
+          );
+        })
+      }
+    </div>
+
+    <div data-view-panel="ledger" class="hidden py-10">
+      <div data-sort-container class="border-t border-line">
+        {essays.map((entry) => <EssayCard entry={entry} variant="row" />)}
+      </div>
+    </div>
   </div>
 </Base>

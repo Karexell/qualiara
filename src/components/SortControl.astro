@@ -1,0 +1,98 @@
+---
+interface Props {
+  storageKey: string;
+}
+
+const { storageKey } = Astro.props;
+const selectId = `sort-${storageKey}`;
+---
+
+<div
+  class="no-print inline-flex items-center border border-line bg-paper p-0.5"
+  data-sort-control={storageKey}
+>
+  <label
+    for={selectId}
+    class="meta-label select-none px-2.5 text-muted"
+  >
+    Sort
+  </label>
+  <div class="relative border-l border-line">
+    <select
+      id={selectId}
+      data-sort-select
+      aria-label="Sort entries"
+      class="cursor-pointer appearance-none bg-paper py-1.5 pl-2.5 pr-7 font-mono text-[10px] uppercase tracking-[0.14em] text-ink focus:bg-[#f5f5f1] focus:outline-none"
+    >
+      <option value="newest">Newest</option>
+      <option value="oldest">Oldest</option>
+      <option value="id">ID (I, II, &hellip;)</option>
+      <option value="title">Title (A-Z)</option>
+    </select>
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[9px] text-muted"
+    >
+      &#9662;
+    </span>
+  </div>
+</div>
+
+<script>
+  const ALLOWED_MODES = ['newest', 'oldest', 'id', 'title'] as const;
+  type SortMode = (typeof ALLOWED_MODES)[number];
+
+  document.querySelectorAll<HTMLElement>('[data-sort-control]').forEach((wrapper) => {
+    const key = wrapper.dataset.sortControl ?? 'qualiara_sort';
+    const select = wrapper.querySelector<HTMLSelectElement>('[data-sort-select]');
+    const containers = document.querySelectorAll<HTMLElement>('[data-sort-container]');
+    if (!select || containers.length === 0) return;
+
+    const normalizeMode = (raw: string | null): SortMode =>
+      ALLOWED_MODES.includes(raw as SortMode) ? (raw as SortMode) : 'newest';
+
+    const applySort = (mode: SortMode) => {
+      select.value = mode;
+      containers.forEach((container) => {
+        const items = Array.from(container.children) as HTMLElement[];
+        items.sort((a, b) => {
+          const aDate = Number(a.dataset.sortDate ?? '0');
+          const bDate = Number(b.dataset.sortDate ?? '0');
+          const aId = Number(a.dataset.sortId ?? '0');
+          const bId = Number(b.dataset.sortId ?? '0');
+          const aTitle = (a.dataset.sortTitle ?? '').toLowerCase();
+          const bTitle = (b.dataset.sortTitle ?? '').toLowerCase();
+
+          switch (mode) {
+            case 'oldest':
+              return aDate - bDate || aId - bId;
+            case 'id':
+              return aId - bId || aTitle.localeCompare(bTitle);
+            case 'title':
+              return aTitle.localeCompare(bTitle) || bDate - aDate;
+            case 'newest':
+            default:
+              return bDate - aDate || aId - bId;
+          }
+        });
+        items.forEach((item) => container.appendChild(item));
+      });
+    };
+
+    try {
+      applySort(normalizeMode(localStorage.getItem(key)));
+    } catch {
+      applySort('newest');
+    }
+
+    select.addEventListener('change', () => {
+      const next = normalizeMode(select.value);
+      applySort(next);
+      try {
+        localStorage.setItem(key, next);
+      } catch {
+        /* ignore storage errors */
+      }
+    });
+  });
+</script>

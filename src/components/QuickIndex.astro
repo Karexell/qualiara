@@ -1,0 +1,194 @@
+---
+import { getCollection } from 'astro:content';
+import { NAV_LINKS } from '../consts';
+import { buildTopicBuckets } from '../utils/topics';
+import { toRoman } from '../utils/format';
+
+const [papers, essays] = await Promise.all([
+  getCollection('papers'),
+  getCollection('essays'),
+]);
+
+papers.sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf());
+essays.sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf());
+const topics = buildTopicBuckets(papers, essays);
+
+interface IndexItem {
+  label: string;
+  meta: string;
+  group: string;
+  href: string;
+  keywords: string;
+}
+
+const items: IndexItem[] = [
+  ...papers.map((p) => ({
+    label: p.data.title,
+    meta: `${p.data.qualId} · ${p.data.source}`,
+    group: 'Research',
+    href: `/research/${p.id}`,
+    keywords: `${p.data.qualId} ${p.data.source} ${p.data.tags.join(' ')} ${p.data.authors.join(' ')}`.toLowerCase(),
+  })),
+  ...essays.map((e) => ({
+    label: e.data.title,
+    meta: `${e.data.qualId} · ${e.data.category}`,
+    group: 'Essays',
+    href: `/essays/${e.id}`,
+    keywords: `${e.data.qualId} ${e.data.category} ${e.data.excerpt}`.toLowerCase(),
+  })),
+  ...topics.map((t) => ({
+    label: t.label,
+    meta: `${toRoman(Math.max(0, t.total))} ${t.total === 1 ? 'item' : 'items'}`,
+    group: 'Topics',
+    href: `/topics/${t.slug}`,
+    keywords: `topic ${t.slug} ${t.label}`.toLowerCase(),
+  })),
+  ...NAV_LINKS.map((l) => ({
+    label: l.label,
+    meta: l.href,
+    group: 'Pages',
+    href: l.href,
+    keywords: `page ${l.label} ${l.href}`.toLowerCase(),
+  })),
+];
+---
+
+<div
+  id="quick-index-modal"
+  class="quick-index no-print hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="quick-index-title"
+>
+  <div class="quick-index-backdrop" data-index-close></div>
+  <div class="quick-index-panel border border-accent bg-paper">
+    <div class="flex items-center justify-between border-b border-line px-5 py-3">
+      <span id="quick-index-title" class="meta-label">
+        Quick Index &middot; Jump to Entry
+      </span>
+      <button
+        type="button"
+        class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted hover:text-ink"
+        data-index-close
+      >
+        Esc &times;
+      </button>
+    </div>
+
+    <div class="border-b border-line px-5 py-3">
+      <label for="quick-index-input" class="sr-only">Filter entries</label>
+      <input
+        id="quick-index-input"
+        type="search"
+        autocomplete="off"
+        placeholder="Filter papers, essays, topics, or pages…"
+        class="w-full bg-transparent font-mono text-sm text-ink placeholder:text-muted/70 focus:outline-none"
+      />
+    </div>
+
+    <ul id="quick-index-list" class="max-h-[55vh] overflow-y-auto divide-y divide-line">
+      {items.map((item, idx) => (
+        <li data-index-item data-haystack={`${item.label.toLowerCase()} ${item.keywords}`}>
+          <a
+            href={item.href}
+            class="flex items-baseline justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-[#f5f5f1] focus:bg-[#f5f5f1] focus:outline-none"
+          >
+            <span class="flex min-w-0 items-baseline gap-3">
+              <span class="w-8 shrink-0 font-mono text-[10px] text-muted">
+                {toRoman(idx + 1)}.
+              </span>
+              <span class="min-w-0">
+                <span class="block font-serif text-sm font-bold leading-snug">
+                  {item.label}
+                </span>
+                <span class="mt-0.5 block font-mono text-[10px] text-muted">
+                  {item.meta}
+                </span>
+              </span>
+            </span>
+            <span class="tag-mono shrink-0">{item.group}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div id="quick-index-empty" class="hidden px-5 py-8 text-center font-mono text-xs text-muted">
+      No matching entries found.
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-[#f5f5f1] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+      <span>Press / or Ctrl+K to open</span>
+      <span>{toRoman(items.length)} indexed entries</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('quick-index-modal');
+  const input = document.getElementById('quick-index-input') as HTMLInputElement | null;
+  const rows = Array.from(document.querySelectorAll<HTMLLIElement>('[data-index-item]'));
+  const empty = document.getElementById('quick-index-empty');
+  const openers = document.querySelectorAll<HTMLElement>('[data-index-open]');
+  const closers = document.querySelectorAll<HTMLElement>('[data-index-close]');
+
+  let previousFocus: HTMLElement | null = null;
+
+  const isTypingTarget = (el: EventTarget | null) => {
+    if (!(el instanceof HTMLElement)) return false;
+    const tag = el.tagName.toLowerCase();
+    return tag === 'input' || tag === 'textarea' || tag === 'select' || el.isContentEditable;
+  };
+
+  const openModal = () => {
+    if (!modal || !input) return;
+    previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    modal.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+    input.value = '';
+    filterRows('');
+    window.setTimeout(() => input.focus(), 10);
+  };
+
+  const closeModal = () => {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+    previousFocus?.focus();
+  };
+
+  const filterRows = (raw: string) => {
+    const q = raw.trim().toLowerCase();
+    let visible = 0;
+    for (const row of rows) {
+      const hay = row.dataset.haystack ?? '';
+      const match = !q || hay.includes(q);
+      row.classList.toggle('hidden', !match);
+      if (match) visible += 1;
+    }
+    empty?.classList.toggle('hidden', visible > 0);
+  };
+
+  openers.forEach((btn) => btn.addEventListener('click', openModal));
+  closers.forEach((btn) => btn.addEventListener('click', closeModal));
+  input?.addEventListener('input', (e) => {
+    filterRows((e.currentTarget as HTMLInputElement).value);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (modal?.classList.contains('hidden')) openModal();
+      else closeModal();
+      return;
+    }
+    if (e.key === '/' && !isTypingTarget(e.target) && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      openModal();
+    }
+  });
+</script>

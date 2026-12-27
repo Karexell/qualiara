@@ -3,16 +3,36 @@ export const prerender = true;
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PaperCard from '../../components/PaperCard.astro';
+import ViewSwitcher from '../../components/ViewSwitcher.astro';
+import SortControl from '../../components/SortControl.astro';
 import { toRoman } from '../../utils/format';
 
 const papers = (await getCollection('papers')).sort(
   (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf(),
 );
+
+const tiers = [
+  {
+    n: 'I',
+    title: 'Functional',
+    body: 'Observable behavior, benchmark performance, linguistic output, and multi-agent dynamics verified directly in logs or experiments.',
+  },
+  {
+    n: 'II',
+    title: 'Structural',
+    body: 'Architectural and causal properties (integration, self-modeling, and perturbation persistence) beneath external output.',
+  },
+  {
+    n: 'III',
+    title: 'Phenomenal',
+    body: 'Claims of genuine subjective experience or qualia; never inferred from functional fluency alone.',
+  },
+];
 ---
 
 <Base
   title="Research Archive"
-  description="Curated open-access papers on consciousness, cognition, and synthetic minds — with Qualiara's editorial insight."
+  description="Curated open-access papers on consciousness, cognition, and synthetic minds, paired with Qualiara editorial notes."
 >
   <div class="mx-auto max-w-6xl px-6">
     <div class="border-b border-line py-12">
@@ -26,13 +46,46 @@ const papers = (await getCollection('papers')).sort(
         its relevance to the study of subjective experience. Full texts remain
         at the original source under their respective licences.
       </p>
-      <div class="mt-6 font-mono text-[11px] text-muted">
-        {toRoman(papers.length)} {papers.length === 1 ? 'entry' : 'entries'} &middot; updated regularly
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="font-mono text-[11px] text-muted">
+          {toRoman(papers.length)} {papers.length === 1 ? 'entry' : 'entries'} &middot; updated regularly
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <SortControl storageKey="qualiara_research_sort" />
+          <ViewSwitcher storageKey="qualiara_research_view" />
+        </div>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 py-12 md:grid-cols-2">
-      {papers.map((entry) => <PaperCard entry={entry} />)}
+    {/* Evidential-Tier Reference Strip */}
+    <section
+      aria-label="Qualiara evidential tiers"
+      class="border-b border-line py-8"
+    >
+      <div class="meta-label mb-4">Evidential-Tier Framework</div>
+      <div class="grid grid-cols-1 border-l border-t border-line md:grid-cols-3">
+        {tiers.map((tier) => (
+          <div class="border-r border-b border-line p-5">
+            <div class="flex items-baseline gap-2.5">
+              <span class="font-mono text-xs text-muted">{tier.n}.</span>
+              <h2 class="font-serif text-base font-bold">{tier.title}</h2>
+            </div>
+            <p class="mt-2 font-reading text-sm leading-relaxed text-muted">
+              {tier.body}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div data-view-panel="grid" data-sort-container class="grid grid-cols-1 gap-6 py-12 md:grid-cols-2">
+      {papers.map((entry) => <PaperCard entry={entry} variant="card" />)}
+    </div>
+
+    <div data-view-panel="ledger" class="hidden py-10">
+      <div data-sort-container class="border-t border-line">
+        {papers.map((entry) => <PaperCard entry={entry} variant="row" />)}
+      </div>
     </div>
   </div>
 </Base>

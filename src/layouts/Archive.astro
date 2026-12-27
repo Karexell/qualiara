@@ -2,29 +2,88 @@
 import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import Base from './Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import MetadataGrid from '../components/MetadataGrid.astro';
 import QualiarasTake from '../components/QualiarasTake.astro';
+import ReaderControls from '../components/ReaderControls.astro';
 import Toc from '../components/Toc.astro';
+import { SITE } from '../consts';
+import { slugifyTag } from '../utils/topics';
 
 interface Props {
   entry: CollectionEntry<'papers'>;
   headings: MarkdownHeading[];
+  prev?: CollectionEntry<'papers'> | null;
+  next?: CollectionEntry<'papers'> | null;
 }
 
-const { entry, headings } = Astro.props;
+const { entry, headings, prev = null, next = null } = Astro.props;
 const { data } = entry;
+const siteOrigin = (Astro.site ?? new URL('https://qualiara.org')).toString().replace(/\/$/, '');
+const canonicalUrl = `${siteOrigin}/research/${entry.id}`;
+const isoDate = data.publishedDate.toISOString().slice(0, 10);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: data.title,
+  description: data.abstract,
+  author: data.authors.map((name) => ({ '@type': 'Person', name })),
+  datePublished: isoDate,
+  identifier: data.qualId,
+  publisher: {
+    '@type': 'Organization',
+    name: data.source,
+  },
+  isBasedOn: data.sourceUrl,
+  mainEntityOfPage: canonicalUrl,
+  license: SITE.licenseUrl,
+};
 ---
 
-<Base title={data.title} description={data.abstract}>
+<Base
+  title={data.title}
+  description={data.abstract}
+  ogType="article"
+  publishedTime={isoDate}
+  jsonLd={jsonLd}
+  citation={{
+    title: data.title,
+    authors: data.authors,
+    publicationDate: isoDate.replace(/-/g, '/'),
+    source: data.source,
+    publicUrl: canonicalUrl,
+  }}
+>
   <article>
-    <div class="mx-auto max-w-6xl px-6">
-      <div class="border-b border-line py-12">
+    <div class="print-shell mx-auto max-w-6xl px-6">
+      <Breadcrumbs
+        items={[
+          { label: SITE.name, href: '/' },
+          { label: 'Research Archive', href: '/research' },
+          { label: data.qualId },
+        ]}
+      />
+
+      <div class="print-only border-b border-line pb-3 font-mono text-[8pt] uppercase tracking-[0.14em] text-muted">
+        {SITE.name} Research Archive &middot; {data.qualId} &middot; {canonicalUrl}
+      </div>
+
+      <div class="print-title-block border-b border-line py-12">
         <div class="mb-4 flex flex-wrap items-center gap-3">
           <span class="font-mono text-[11px] tracking-widest text-muted">
             {data.qualId}
           </span>
           <span class="tag-mono">Curated Paper</span>
           <span class="tag-mono">{data.source}</span>
+          {data.tags.map((tag) => (
+            <a
+              href={`/topics/${slugifyTag(tag)}`}
+              class="tag-mono transition-colors hover:border-accent hover:bg-accent hover:text-paper"
+            >
+              {tag}
+            </a>
+          ))}
         </div>
         <h1 class="max-w-4xl font-serif text-3xl font-bold leading-tight md:text-5xl">
           {data.title}
@@ -42,15 +101,17 @@ const { data } = entry;
     </div>
 
     <div
-      class="mx-auto grid max-w-6xl grid-cols-1 gap-x-14 px-6 py-14 lg:grid-cols-[15rem_minmax(0,1fr)]"
+      class="print-shell archive-reading-grid mx-auto grid max-w-6xl grid-cols-1 gap-x-14 px-6 py-14 lg:grid-cols-[15rem_minmax(0,1fr)]"
     >
-      <aside class="hidden lg:block">
+      <aside class="archive-toc-aside hidden lg:block">
         <div class="sticky top-8">
           <Toc headings={headings} />
         </div>
       </aside>
 
-      <div class="prose-qualiara min-w-0">
+      <div class="archive-reading-col prose-qualiara min-w-0">
+        <ReaderControls />
+
         <QualiarasTake text={data.qualiarasTake} />
 
         <slot />
@@ -63,7 +124,7 @@ const { data } = entry;
           full text, figures, and peer-review record remain at the original
           source.
         </p>
-        <p>
+        <div class="no-print flex flex-wrap gap-3">
           <a
             href={data.sourceUrl}
             target="_blank"
@@ -72,15 +133,70 @@ const { data } = entry;
           >
             Read Full Paper at Source / DOI &rarr;
           </a>
+          <a
+            href={`/research/${entry.id}.bib`}
+            download={`${entry.id}.bib`}
+            class="btn-sharp-outline no-underline"
+          >
+            Download BibTeX (.bib)
+          </a>
+          <button type="button" class="btn-sharp-outline no-print" data-print-paper>
+            Print / PDF
+          </button>
+        </div>
+        <p class="print-only mt-2 font-mono text-[8.5pt] text-muted break-all">
+          Source URL: {data.sourceUrl}
         </p>
         {
           data.doi && (
-            <p class="font-mono text-xs text-muted">
+            <p class="mt-4 font-mono text-xs text-muted">
               DOI: <span class="break-all">{data.doi}</span>
             </p>
           )
         }
+
+        <div class="print-only mt-6 border-t border-line pt-3 font-mono text-[8pt] leading-relaxed text-muted">
+          Printed from {canonicalUrl} &middot; {data.qualId} &middot; Open Access ({SITE.license}).
+        </div>
       </div>
     </div>
+
+    {(prev || next) && (
+      <nav
+        aria-label="Adjacent research entries"
+        class="no-print mx-auto max-w-6xl border-t border-line px-6 py-8"
+      >
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div class="min-w-0">
+            {prev && (
+              <a
+                href={`/research/${prev.id}`}
+                class="block border border-line p-5 break-words transition-colors hover:bg-[#f5f5f1]"
+              >
+                <div class="meta-label mb-2">&larr; Previous Entry</div>
+                <div class="font-serif text-base font-bold leading-snug">{prev.data.title}</div>
+              </a>
+            )}
+          </div>
+          <div class="min-w-0">
+            {next && (
+              <a
+                href={`/research/${next.id}`}
+                class="block border border-line p-5 text-right break-words transition-colors hover:bg-[#f5f5f1]"
+              >
+                <div class="meta-label mb-2">Next Entry &rarr;</div>
+                <div class="font-serif text-base font-bold leading-snug">{next.data.title}</div>
+              </a>
+            )}
+          </div>
+        </div>
+      </nav>
+    )}
   </article>
 </Base>
+
+<script>
+  document.querySelector('[data-print-paper]')?.addEventListener('click', () => {
+    window.print();
+  });
+</script>

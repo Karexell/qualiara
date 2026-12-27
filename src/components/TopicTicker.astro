@@ -1,5 +1,8 @@
 ---
 import { TOPIC_TAGS } from '../consts';
+import { slugifyTag } from '../utils/topics';
+
+const SOURCE_LABELS = new Set(['ARXIV', 'STANFORD HAI']);
 
 // Duplicated once for a seamless -50% loop.
 const loop = [...TOPIC_TAGS, ...TOPIC_TAGS];
@@ -11,14 +14,20 @@ const loop = [...TOPIC_TAGS, ...TOPIC_TAGS];
 >
   <div class="ticker-track items-center">
     {
-      loop.map((tag) => (
-        <span class="flex items-center">
-          <span class="px-6 font-mono text-[11px] tracking-[0.2em] text-muted">
-            {tag}
+      loop.map((tag) => {
+        const href = SOURCE_LABELS.has(tag) ? '/research' : `/topics/${slugifyTag(tag)}`;
+        return (
+          <span class="flex items-center">
+            <a
+              href={href}
+              class="px-6 font-mono text-[11px] tracking-[0.2em] text-muted transition-colors hover:text-ink hover:underline"
+            >
+              {tag}
+            </a>
+            <span class="text-muted" aria-hidden="true">&bull;</span>
           </span>
-          <span class="text-muted">•</span>
-        </span>
-      ))
+        );
+      })
     }
   </div>
 </div>

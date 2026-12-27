@@ -1,5 +1,6 @@
 ---
 import { SITE, NAV_LINKS } from '../consts';
+import { toRoman } from '../utils/format';
 
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
@@ -8,35 +9,132 @@ const isActive = (href: string) =>
 
 <header class="border-b border-line">
   <div
-    class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5"
+    class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5"
   >
     <a
       href="/"
-      class="font-serif text-xl font-bold tracking-tight md:text-2xl"
+      class="shrink-0 font-serif text-xl font-bold tracking-tight md:text-2xl"
       aria-label={SITE.name}
     >
       {SITE.name}
     </a>
 
     <nav
-      class="hidden items-center gap-7 font-sans text-[12px] uppercase tracking-[0.12em] md:flex"
+      class="hidden items-center gap-4 font-sans text-[11px] uppercase tracking-[0.09em] md:flex lg:gap-6 lg:text-[12px] lg:tracking-[0.12em]"
       aria-label="Primary"
     >
       {
-        NAV_LINKS.map((item) => (
+        NAV_LINKS.filter((item) => item.href !== '/manifesto').map((item) => (
           <a
             href={item.href}
             class:list={[
-              'border-b-2 border-transparent pb-0.5 transition-colors hover:border-ink',
+              'whitespace-nowrap border-b-2 border-transparent pb-0.5 transition-colors hover:border-ink',
               isActive(item.href) ? 'border-ink' : '',
             ]}
           >
-            {item.label}
+            {item.label === 'Research Archive' ? (
+              <>
+                Research<span class="hidden xl:inline"> Archive</span>
+              </>
+            ) : (
+              item.label
+            )}
           </a>
         ))
       }
     </nav>
 
-    <a href="/manifesto" class="btn-sharp no-print">Read Manifesto</a>
+    <div class="no-print flex shrink-0 items-center gap-2 sm:gap-3">
+      <button
+        type="button"
+        class="btn-sharp-outline px-3 py-2 font-mono text-[10px] tracking-[0.14em]"
+        data-index-open
+        aria-label="Open Quick Index"
+      >
+        Index <span class="hidden text-muted sm:inline">/</span>
+      </button>
+
+      <a
+        href="/manifesto"
+        class="btn-sharp hidden px-3.5 py-2 text-[11px] md:inline-flex lg:px-5 lg:py-3 lg:text-[13px]"
+      >
+        Read Manifesto
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="btn-sharp-outline px-3 py-2 font-mono text-[10px] tracking-[0.14em] md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        Menu
+      </button>
+    </div>
   </div>
+
+  <nav
+    id="mobile-nav-drawer"
+    class="no-print hidden border-t border-line bg-paper md:hidden"
+    aria-label="Mobile Navigation"
+  >
+    <ul class="mx-auto max-w-6xl divide-y divide-line px-6">
+      {
+        NAV_LINKS.map((item, idx) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                'flex items-center justify-between py-4 font-sans text-xs uppercase tracking-[0.14em] transition-colors hover:bg-[#f5f5f1]',
+                isActive(item.href) ? 'font-semibold text-accent' : 'text-ink',
+              ]}
+            >
+              <span class="flex items-center gap-4">
+                <span class="w-7 font-mono text-[11px] text-muted">
+                  {toRoman(idx + 1)}.
+                </span>
+                <span>{item.label}</span>
+              </span>
+              <span class="font-mono text-xs text-muted">&rarr;</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 </header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+
+  if (toggle && drawer) {
+    const closeDrawer = () => {
+      drawer.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = 'Menu';
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = !drawer.classList.contains('hidden');
+      if (isOpen) {
+        closeDrawer();
+      } else {
+        drawer.classList.remove('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.textContent = 'Close';
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
+        closeDrawer();
+        toggle.focus();
+      }
+    });
+  }
+</script>

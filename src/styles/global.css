@@ -83,77 +83,84 @@
 
 /* ============================================================================
    SHARP UI PRIMITIVES
-   Buttons, tags, metadata labels. Unlayered so they win over utilities.
+   Buttons, tags, metadata labels inside @layer components so responsive
+   utilities (hidden, md:hidden, lg:inline-flex, padding tweaks) work cleanly.
    Hover = instant colour inversion, never a shadow or a radius.
    ========================================================================== */
-.btn-sharp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: var(--color-accent);
-  color: var(--color-paper);
-  border: 1px solid var(--color-accent);
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  padding: 0.8rem 1.35rem;
-  cursor: pointer;
-  transition:
-    background-color 0.05s linear,
-    color 0.05s linear;
-}
-.btn-sharp:hover,
-.btn-sharp:focus-visible {
-  background-color: var(--color-paper);
-  color: var(--color-accent);
-}
+@layer components {
+  .btn-sharp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+    border: 1px solid var(--color-accent);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    padding: 0.8rem 1.35rem;
+    max-width: 100%;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.05s linear,
+      color 0.05s linear;
+  }
+  .btn-sharp:hover,
+  .btn-sharp:focus-visible {
+    background-color: var(--color-paper);
+    color: var(--color-accent);
+  }
 
-.btn-sharp-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: transparent;
-  color: var(--color-accent);
-  border: 1px solid var(--color-accent);
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  padding: 0.8rem 1.35rem;
-  cursor: pointer;
-  transition:
-    background-color 0.05s linear,
-    color 0.05s linear;
-}
-.btn-sharp-outline:hover,
-.btn-sharp-outline:focus-visible {
-  background-color: var(--color-accent);
-  color: var(--color-paper);
-}
+  .btn-sharp-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    padding: 0.8rem 1.35rem;
+    max-width: 100%;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.05s linear,
+      color 0.05s linear;
+  }
+  .btn-sharp-outline:hover,
+  .btn-sharp-outline:focus-visible {
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+  }
 
-.tag-mono {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  line-height: 1;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-  border: 1px solid var(--color-line);
-  padding: 0.4rem 0.55rem;
-}
+  .tag-mono {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    border: 1px solid var(--color-line);
+    padding: 0.4rem 0.55rem;
+  }
 
-.meta-label {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-muted);
+  .meta-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
 }
 
 /* ============================================================================
@@ -161,7 +168,7 @@
    ========================================================================== */
 .prose-qualiara {
   font-family: var(--font-reading);
-  font-size: 1.09375rem;
+  font-size: calc(1.09375rem * var(--reading-scale, 1));
   line-height: 1.82;
   color: var(--color-ink);
 }
@@ -182,6 +189,7 @@
 }
 .prose-qualiara p {
   margin: 0 0 1.3rem;
+  overflow-wrap: break-word;
 }
 .prose-qualiara ul,
 .prose-qualiara ol {
@@ -195,6 +203,7 @@
 }
 .prose-qualiara li {
   margin-bottom: 0.55rem;
+  overflow-wrap: break-word;
 }
 .prose-qualiara blockquote {
   border-left: 2px solid var(--color-accent);
@@ -202,6 +211,7 @@
   font-style: italic;
   color: var(--color-muted);
   margin: 1.75rem 0;
+  overflow-wrap: break-word;
 }
 .prose-qualiara a {
   border-bottom: 1px solid var(--color-ink);
@@ -216,6 +226,8 @@
   background-color: #f1f5f9;
   border: 1px solid var(--color-line);
   padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .prose-qualiara pre {
   border: 1px solid var(--color-line);
@@ -241,11 +253,19 @@
   margin: 1.75rem 0;
   font-size: 0.95rem;
 }
+@media (max-width: 767px) {
+  .prose-qualiara table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}
 .prose-qualiara th,
 .prose-qualiara td {
   border: 1px solid var(--color-line);
   padding: 0.55rem 0.8rem;
   text-align: left;
+  overflow-wrap: break-word;
 }
 .prose-qualiara th {
   font-family: var(--font-sans);
@@ -300,6 +320,10 @@
   border-left: 1px solid var(--color-line);
   padding-left: 0.9rem;
   margin: 0.4rem 0 1.4rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .marginalia p {
   margin: 0 0 0.5rem;
@@ -395,31 +419,176 @@
 /* ============================================================================
    PRINT — v1 PDF export uses the browser print dialog
    ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 16mm 16mm 18mm;
+}
 @media print {
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    --reading-scale: 1;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
   header,
   footer,
-  .no-print {
+  .no-print,
+  .archive-toc-aside,
+  .skip-link,
+  .quick-index,
+  .ticker {
     display: none !important;
   }
-  body {
-    background-color: #ffffff;
-    font-size: 11pt;
-    line-height: 1.6;
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
   }
-  .marginalia {
-    display: none;
+  .print-only {
+    display: block !important;
+  }
+  .print-shell {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .print-title-block {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+  .print-title-block h1 {
+    font-size: 20pt !important;
+    line-height: 1.18 !important;
+    max-width: none !important;
+  }
+  .archive-reading-grid,
+  .longform-grid {
+    display: block !important;
+    max-width: none !important;
+    width: 100% !important;
+    padding: 1rem 0 0 !important;
+    margin: 0 !important;
+  }
+  .archive-reading-col {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  .metadata-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 1rem !important;
+  }
+  .metadata-grid > div {
+    padding: 0.5rem 0.65rem !important;
+    font-size: 8.5pt !important;
+    line-height: 1.35 !important;
+  }
+  .qualiaras-take {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 0 1.25rem !important;
+    border-color: #0f172a !important;
+  }
+  .qualiaras-take-header {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    padding: 0.4rem 0.75rem !important;
+    font-size: 7.5pt !important;
+  }
+  .qualiaras-take-body {
+    padding: 0.75rem !important;
+    font-size: 10pt !important;
+    line-height: 1.5 !important;
+  }
+  .prose-qualiara {
+    font-size: 10.5pt !important;
+    line-height: 1.58 !important;
   }
   .prose-qualiara > p,
   .prose-qualiara > ul,
   .prose-qualiara > ol,
   .prose-qualiara > blockquote {
-    max-width: none;
+    max-width: none !important;
+  }
+  .prose-qualiara h2 {
+    font-size: 13pt !important;
+    margin: 1.4rem 0 0.5rem !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .prose-qualiara h3 {
+    font-size: 11pt !important;
+    margin: 1.1rem 0 0.4rem !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .prose-qualiara p,
+  .prose-qualiara ul,
+  .prose-qualiara ol {
+    margin-bottom: 0.75rem !important;
+    orphans: 3;
+    widows: 3;
+  }
+  .prose-qualiara blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0.9rem 0 !important;
+  }
+  .prose-qualiara table {
+    width: 100% !important;
+    margin: 0.9rem 0 !important;
+    font-size: 9pt !important;
+    line-height: 1.4 !important;
+    break-inside: auto;
+  }
+  .prose-qualiara thead {
+    display: table-header-group;
+  }
+  .prose-qualiara tr,
+  .prose-qualiara img,
+  .prose-qualiara pre {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .prose-qualiara th,
+  .prose-qualiara td {
+    padding: 0.35rem 0.5rem !important;
+  }
+  .prose-qualiara hr {
+    margin: 1.2rem 0 !important;
+  }
+  .marginalia {
+    display: block !important;
+    border-left: 2px solid #cbd5e1 !important;
+    padding: 0.25rem 0 0.25rem 0.7rem !important;
+    margin: 0.35rem 0 0.85rem 0.6rem !important;
+    max-width: none !important;
+    font-size: 8pt !important;
+    line-height: 1.4 !important;
+    color: #334155 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .tag-mono {
+    font-size: 7pt !important;
+    padding: 0.25rem 0.4rem !important;
+    color: #1e293b !important;
+    border-color: #cbd5e1 !important;
   }
   a {
-    border-bottom: 0;
-  }
-  .print-only {
-    display: block !important;
+    border-bottom: 0 !important;
+    text-decoration: none !important;
   }
 }
 .print-only {
@@ -441,3 +610,87 @@
 .skip-link:focus {
   top: 0;
 }
+
+/* ============================================================================
+   QUICK INDEX PALETTE (keyboard / or Ctrl+K)
+   ========================================================================== */
+.quick-index {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 1rem 1rem;
+}
+.quick-index.hidden {
+  display: none;
+}
+.quick-index-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.35);
+}
+.quick-index-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 42rem;
+}
+
+/* ============================================================================
+   READER CONTROLS & ARCHIVE VIEW SWITCHER
+   ========================================================================== */
+.reader-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-paper);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+  transition:
+    background-color 0.05s linear,
+    color 0.05s linear,
+    border-color 0.05s linear;
+}
+.reader-ctrl-btn:hover,
+.reader-ctrl-btn:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+}
+.reader-ctrl-btn.is-active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-paper);
+}
+
+/* Focus Mode: collapse sidebars and marginalia for pure reading. */
+html[data-focus-mode='true'] .archive-reading-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+html[data-focus-mode='true'] .archive-toc-aside {
+  display: none !important;
+}
+html[data-focus-mode='true'] .archive-reading-col {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 72ch;
+  width: 100%;
+}
+html[data-focus-mode='true'] .longform-grid {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 72ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+html[data-focus-mode='true'] .longform-grid > .marginalia {
+  display: none;
+}
+

@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 
 /**
  * Curated external, open-access papers (arXiv, Stanford HAI, Nature, …).
- * QUAL-ID format: QUAL-YYYY-NNN
+ * QUAL-ID format: R-I, R-II, R-III, …
  */
 const papers = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/papers' }),
@@ -15,7 +15,7 @@ const papers = defineCollection({
     source: z.string(),
     doi: z.string().optional(),
     sourceUrl: z.string().url(),
-    qualId: z.string().regex(/^QUAL-\d{4}-\d{3}$/),
+    qualId: z.string().regex(/^R-[IVXLCDM]+$/),
     tags: z.array(z.string()).default([]),
     abstract: z.string(),
     qualiarasTake: z.string(),
@@ -25,7 +25,7 @@ const papers = defineCollection({
 
 /**
  * Original internal essays published under the Qualiara institutional identity.
- * QUAL-ID format: QUAL-ESSAY-NNN
+ * QUAL-ID format: E-I, E-II, E-III, …
  */
 const essays = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/essays' }),
@@ -33,7 +33,7 @@ const essays = defineCollection({
     title: z.string(),
     category: z.enum(['Editorial', 'Thought Experiment', 'Topic Primer']),
     publishedDate: z.coerce.date(),
-    qualId: z.string().regex(/^QUAL-ESSAY-\d{3}$/),
+    qualId: z.string().regex(/^E-[IVXLCDM]+$/),
     excerpt: z.string(),
     featured: z.boolean().default(false),
   }),

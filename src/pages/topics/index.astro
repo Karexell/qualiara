@@ -1,0 +1,64 @@
+---
+export const prerender = true;
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { buildTopicBuckets } from '../../utils/topics';
+import { toRoman } from '../../utils/format';
+
+const [papers, essays] = await Promise.all([
+  getCollection('papers'),
+  getCollection('essays'),
+]);
+
+const topics = buildTopicBuckets(papers, essays);
+---
+
+<Base
+  title="Topics"
+  description="Cross-referenced research dossiers uniting curated open-access papers and Qualiara essays by discipline."
+>
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="border-b border-line py-12">
+      <div class="meta-label mb-4">Disciplinary Index</div>
+      <h1 class="max-w-4xl font-serif text-3xl font-bold leading-tight md:text-5xl">
+        Topics &amp; Cross-Referenced Dossiers.
+      </h1>
+      <p class="mt-6 max-w-2xl font-reading text-lg leading-relaxed text-muted">
+        Browse curated external papers and original Qualiara essays grouped by
+        discipline, including philosophy of mind, cognitive neuroscience, AI
+        alignment, and synthetic qualia.
+      </p>
+      <div class="mt-6 font-mono text-[11px] text-muted">
+        {toRoman(topics.length)} {topics.length === 1 ? 'topic' : 'topics'} &middot; unified archive index
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 border-l border-t border-line my-12 md:grid-cols-2 lg:grid-cols-3">
+      {topics.map((topic, idx) => (
+        <a
+          href={`/topics/${topic.slug}`}
+          class="flex min-w-0 flex-col justify-between border-r border-b border-line p-6 break-words transition-colors hover:bg-[#f5f5f1]"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-muted">{toRoman(idx + 1)}.</span>
+              <span class="tag-mono">
+                {topic.total > 0
+                  ? `${toRoman(topic.total)} ${topic.total === 1 ? 'entry' : 'entries'}`
+                  : 'Open dossier'}
+              </span>
+            </div>
+            <h2 class="mt-4 font-serif text-xl font-bold leading-snug">
+              {topic.label}
+            </h2>
+          </div>
+          <div class="mt-5 font-mono text-[11px] text-muted">
+            {topic.papers.length > 0 ? `${toRoman(topic.papers.length)} research` : 'No papers yet'}
+            {' '}&middot;{' '}
+            {topic.essays.length > 0 ? `${toRoman(topic.essays.length)} essays` : 'No essays yet'}
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

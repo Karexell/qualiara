@@ -1,0 +1,115 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    'no-print flex flex-wrap items-center justify-between gap-3 border border-line bg-paper px-3 py-2',
+    compact ? 'mb-6' : 'mb-8',
+  ]}
+  data-reader-controls
+  aria-label="Reader display controls"
+>
+  <div class="flex items-center gap-1" role="group" aria-label="Reading text size">
+    <span class="meta-label mr-2">Text</span>
+    <button
+      type="button"
+      class="reader-ctrl-btn"
+      data-font-scale="0.95"
+      aria-label="Smaller reading text"
+    >
+      A&minus;
+    </button>
+    <button
+      type="button"
+      class="reader-ctrl-btn"
+      data-font-scale="1"
+      aria-label="Default reading text"
+    >
+      A
+    </button>
+    <button
+      type="button"
+      class="reader-ctrl-btn"
+      data-font-scale="1.15"
+      aria-label="Larger reading text"
+    >
+      A+
+    </button>
+  </div>
+
+  <button
+    type="button"
+    class="reader-ctrl-btn"
+    data-focus-toggle
+    aria-pressed="false"
+  >
+    Focus Mode
+  </button>
+</div>
+
+<script>
+  const SCALE_KEY = 'qualiara_reading_scale';
+  const FOCUS_KEY = 'qualiara_focus_mode';
+
+  const root = document.documentElement;
+  const scaleButtons = document.querySelectorAll<HTMLButtonElement>('[data-font-scale]');
+  const focusButtons = document.querySelectorAll<HTMLButtonElement>('[data-focus-toggle]');
+
+  const applyScale = (val: string) => {
+    const allowed = ['0.95', '1', '1.15'];
+    const safe = allowed.includes(val) ? val : '1';
+    root.style.setProperty('--reading-scale', safe);
+    scaleButtons.forEach((btn) => {
+      const active = btn.dataset.fontScale === safe;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.classList.toggle('is-active', active);
+    });
+  };
+
+  const applyFocus = (enabled: boolean) => {
+    if (enabled) root.setAttribute('data-focus-mode', 'true');
+    else root.removeAttribute('data-focus-mode');
+    focusButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(enabled));
+      btn.classList.toggle('is-active', enabled);
+      btn.textContent = enabled ? 'Exit Focus' : 'Focus Mode';
+    });
+  };
+
+  try {
+    applyScale(localStorage.getItem(SCALE_KEY) ?? '1');
+    applyFocus(localStorage.getItem(FOCUS_KEY) === 'true');
+  } catch {
+    applyScale('1');
+    applyFocus(false);
+  }
+
+  scaleButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.fontScale ?? '1';
+      applyScale(next);
+      try {
+        localStorage.setItem(SCALE_KEY, next);
+      } catch {
+        /* ignore storage errors */
+      }
+    });
+  });
+
+  focusButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-focus-mode') !== 'true';
+      applyFocus(next);
+      try {
+        localStorage.setItem(FOCUS_KEY, String(next));
+      } catch {
+        /* ignore storage errors */
+      }
+    });
+  });
+</script>

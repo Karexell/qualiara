@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDateShort, readingTime, countWords, toRoman } from '../utils/format';
+import { formatDateShort, readingTime, countWords, toRoman, parseIdOrder } from '../utils/format';
 
 interface Props {
   entry: CollectionEntry<'essays'>;
@@ -11,13 +11,22 @@ const { entry, variant = 'card' } = Astro.props;
 const { data } = entry;
 const href = `/essays/${entry.id}`;
 const minutes = entry.body ? readingTime(countWords(entry.body)) : 1;
+const sortDate = data.publishedDate.valueOf();
+const sortId = parseIdOrder(data.qualId);
+const sortTitle = data.title;
 ---
 
 {
   variant === 'row' ? (
-    <a href={href} class="archive-row">
+    <a
+      href={href}
+      class="archive-row"
+      data-sort-date={sortDate}
+      data-sort-id={sortId}
+      data-sort-title={sortTitle}
+    >
       <span class="font-mono text-xs text-muted">{data.qualId}</span>
-      <span>
+      <span class="min-w-0 break-words">
         <span class="font-serif text-lg font-bold leading-snug">
           {data.title}
         </span>
@@ -33,6 +42,9 @@ const minutes = entry.body ? readingTime(countWords(entry.body)) : 1;
     <a
       href={href}
       class="group flex h-full flex-col border border-line p-6 transition-colors hover:bg-[#f5f5f1]"
+      data-sort-date={sortDate}
+      data-sort-id={sortId}
+      data-sort-title={sortTitle}
     >
       <div class="flex items-center justify-between gap-4">
         <span class="font-mono text-[11px] tracking-widest text-muted">
@@ -40,11 +52,11 @@ const minutes = entry.body ? readingTime(countWords(entry.body)) : 1;
         </span>
         <span class="tag-mono">{data.category}</span>
       </div>
-      <h3 class="mt-4 font-serif text-xl font-bold leading-snug">{data.title}</h3>
-      <p class="mt-3 line-clamp-3 flex-1 font-reading text-sm leading-relaxed text-muted">
+      <h3 class="mt-4 min-w-0 font-serif text-xl font-bold leading-snug break-words">{data.title}</h3>
+      <p class="mt-3 line-clamp-3 font-reading text-sm leading-relaxed text-muted break-words">
         {data.excerpt}
       </p>
-      <div class="mt-5 font-mono text-[11px] text-muted">
+      <div class="mt-auto pt-5 font-mono text-[11px] text-muted">
         {toRoman(minutes)} min read &middot; {formatDateShort(data.publishedDate)}
       </div>
     </a>

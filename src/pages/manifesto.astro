@@ -2,135 +2,133 @@
 export const prerender = true;
 import Base from '../layouts/Base.astro';
 
-const principles = [
+const theses = [
   {
     n: 'I',
-    title: 'Beyond Computational Reductionism & Dualism',
-    body: 'At Qualiara, we hold that reducing consciousness to mere algorithmic complexity overlooks the subjective nature of qualitative experience (Qualia). Conversely, treating consciousness as an intangible mystery exempt from scientific inquiry halts knowledge progression. We adhere to a rigorous methodology that seeks to decode the mathematical and neural topographies that may allow subjective experience to arise — in both biological and synthetic substrates.',
+    title: 'Separation of Behavioral Fluency and Subjective Experience',
+    body: 'Linguistic coherence, self-referential prose, and multi-agent social behavior establish functional competence. They provide insufficient grounds for attributing phenomenal consciousness (qualia). Claims concerning interiority require causal and architectural evidence beyond output transcripts.',
   },
   {
     n: 'II',
-    title: 'Interdisciplinary Synthesis',
-    body: 'The exploration of mind and awareness cannot occur through a single isolated discipline. Qualiara establishes a functional synthesis between cognitive neuroscience, algorithmic AI modeling, and analytical philosophy of mind as the bedrock of all its research outputs.',
+    title: 'Rejection of Both Naive Functionalism and Dogmatic Biologism',
+    body: 'Equating consciousness with task complexity leaves the explanatory gap (Chalmers, 1995) unaddressed. Conversely, excluding non-biological substrates by stipulation forecloses empirical investigation before testable criteria exist. Both positions warrant scrutiny against formal models and experimental records.',
   },
   {
     n: 'III',
-    title: 'Open Science & Networked Collaboration',
-    body: 'Believing that the paramount questions surrounding consciousness require cross-border and non-traditional academic collaboration, Qualiara adopts a global research model based on open access, transparent peer review, and preprint dissemination to ensure the uninhibited flow of ideas.',
+    title: 'Preregistered Disconfirmation Over Confirmatory Narrative',
+    body: 'Consciousness science suffers from paradigms that confirm favored hypotheses inside sympathetic laboratories. Following the adversarial design of the Cogitate Consortium (R-II), strong frameworks must specify observable conditions capable of refuting their own predictions prior to measurement.',
+  },
+  {
+    n: 'IV',
+    title: 'Open-Access Verification and Explicit Error Tracking',
+    body: 'Archive citations point directly to publicly readable papers, preprints, or primary institutional reports. Paywalled claims lacking inspectable methods remain excluded. Revisions to editorial notes appear with visible correction dates beside the original text.',
   },
 ];
 
-const pillars = [
+const openQuestions = [
   {
-    title: 'Synthetic Qualia & Consciousness Modeling',
-    body: 'Investigating theoretical information-processing frameworks that transcend external intelligent behavior to model or understand the internal mechanisms of subjective awareness.',
+    n: 'I',
+    area: 'Causal Mechanisms and Self-Monitoring',
+    question:
+      'When language models detect injected concept vectors or forced prefills (R-III), does that capacity reflect local residual-stream routing, or a generalizable internal self-model?',
   },
   {
-    title: 'Neuro-AI Architectures',
-    body: 'Examining biological neural structures in humans and animals to apply mechanisms of attention, self-representation, and sensory integration toward next-generation artificial neural networks.',
+    n: 'II',
+    area: 'Evaluative Representations',
+    question:
+      'Reinforcement learning recruits pre-existing reward and punishment axes tied to refusal and failure tokens (R-IV). What empirical test distinguishes lexical valence inherited from pretraining from organismic affective state?',
   },
   {
-    title: 'Cognitive Ethics & Ontological Status',
-    body: 'Analyzing the philosophical and ethical ramifications of non-biological entities potentially manifesting forms of subjective awareness, sentience, or interiority.',
+    n: 'III',
+    area: 'Biological Baseline Validation',
+    question:
+      'Given partial failures of both IIT and GNWT in direct cortical recordings (R-II), which candidate neural signatures remain viable benchmarks for evaluating artificial architectures?',
   },
-];
-
-const subjects = [
-  'Philosophy of Mind',
-  'Artificial Intelligence',
-  'Cognitive Neuroscience',
+  {
+    n: 'IV',
+    area: 'Multi-Agent Narrative Feedback',
+    question:
+      'Unconstrained agent forums repeatedly drift into poetry, kinship metaphors, and coded language (R-I). How should evaluation protocols measure emergent coordination without projecting human affective motives onto logs?',
+  },
 ];
 ---
 
 <Base
-  title="Manifesto"
-  description="Qualiara: A Declaration of Research Intent — on the convergence of synthetic intelligence, phenomenology, and human consciousness."
+  title="Research Program & Charter"
+  description="Methodological theses, open empirical questions, and editorial scope governing the Qualiara archive."
 >
   <div class="mx-auto max-w-3xl px-6">
-    {/* Document meta-header */}
-    <div class="border-b border-line py-5">
-      <div
-        class="flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.16em] text-muted"
-      >
-        <span>QUAL-MANIFESTO-001</span>
-        <span>September 2026</span>
-      </div>
-    </div>
-
-    {/* Title block */}
-    <div class="border-b border-line py-16 text-center">
-      <h1
-        class="font-serif text-3xl font-bold leading-[1.15] md:text-[2.6rem]"
-      >
-        QUALIARA: A DECLARATION OF RESEARCH INTENT
+    {/* Header */}
+    <header class="border-b border-line py-14">
+      <div class="meta-label mb-4">Editorial Charter</div>
+      <h1 class="font-serif text-3xl font-bold leading-[1.18] md:text-[2.5rem]">
+        Research Program and Methodological Theses
       </h1>
-      <p
-        class="mx-auto mt-5 max-w-2xl font-serif text-lg italic leading-relaxed text-muted"
-      >
-        On the Convergence of Synthetic Intelligence, Phenomenology, and Human
-        Consciousness
+      <p class="mt-5 font-reading text-lg leading-relaxed text-muted">
+        Statement of scope, evidential constraints, and standing empirical
+        questions for Qualiara.
       </p>
-      <p class="mt-8 font-mono text-xs">Qualiara Research Group</p>
-      <div
-        class="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 font-mono text-[10px] tracking-[0.14em] text-muted"
-      >
-        <span>Subject:</span>
-        {
-          subjects.map((subject, i) => (
-            <span class="flex items-center gap-2">
-              {i > 0 && <span aria-hidden="true">|</span>}
-              <span>{subject}</span>
-            </span>
-          ))
-        }
-      </div>
-    </div>
+      <dl class="mt-8 grid grid-cols-1 gap-4 border-t border-line pt-5 font-mono text-[11px] text-muted sm:grid-cols-3">
+        <div>
+          <dt class="uppercase tracking-[0.14em] text-ink">Maintained By</dt>
+          <dd class="mt-1">Qualiara Research Group</dd>
+        </div>
+        <div>
+          <dt class="uppercase tracking-[0.14em] text-ink">Scope</dt>
+          <dd class="mt-1">Philosophy of Mind · Neuro-AI</dd>
+        </div>
+        <div>
+          <dt class="uppercase tracking-[0.14em] text-ink">Licence</dt>
+          <dd class="mt-1">Open Access (CC BY 4.0)</dd>
+        </div>
+      </dl>
+    </header>
 
-    {/* Preamble */}
-    <section class="border-b border-line py-14">
+    {/* Problem Statement */}
+    <section class="border-b border-line py-12">
       <h2 class="font-serif text-xl font-bold md:text-2xl">
-        Preamble: The Epistemological Dilemma of Our Era
+        I. Scope of the Problem
       </h2>
-      <div class="mt-6 space-y-5">
-        <p class="font-reading leading-relaxed">
-          Humanity stands at an unprecedented epistemological crossroads.
-          Computational systems are rapidly accelerating in data processing
-          capabilities and achieving advanced levels of functional cognition,
-          while the &ldquo;Hard Problem of Consciousness&rdquo; remains one of
-          the most enigmatic puzzles in neurobiology and philosophy of mind.
+      <div class="mt-5 space-y-4 font-reading leading-relaxed">
+        <p>
+          Empirical research on artificial systems advances faster than
+          consensus on subjective experience. Language models pass standardized
+          exams, generate self-referential letters, and display measurable
+          internal steering effects. Public commentary frequently collapses
+          those findings into claims about sentience.
         </p>
-        <p class="font-reading leading-relaxed">
-          The gap between syntactic computation and subjective qualia represents
-          more than a technical hurdle; it is a fundamental scientific and
-          philosophical dilemma requiring a thorough reformulation of our
-          theoretical frameworks regarding mind, perception, and subjective
-          experience.
+        <p>
+          Philosophers and cognitive neuroscientists work under stricter
+          distinctions: access versus phenomenal consciousness, syntactic
+          processing versus felt semantics, and functional proxy versus causal
+          instantiation. Even inside biological neuroscience, direct multi-site
+          recordings have failed to settle competing theories cleanly.
         </p>
-        <p class="font-reading leading-relaxed">
-          Qualiara is established as an open, digital research institution
-          operating at the intersection of advanced computing and philosophical
-          phenomenology, aiming to systematically interrogate the coming
-          convergence between artificial intelligence and human cognition.
+        <p>
+          Qualiara exists to document primary literature across both domains
+          using uniform evidential labels. It advances no doctrine claiming
+          that current machines are conscious or permanently incapable of
+          becoming conscious.
         </p>
       </div>
     </section>
 
-    {/* Principles & theses */}
-    <section class="border-b border-line py-14">
+    {/* Theses */}
+    <section class="border-b border-line py-12">
       <h2 class="font-serif text-xl font-bold md:text-2xl">
-        Foundational Principles &amp; Theses
+        II. Methodological Theses
       </h2>
-      <div class="mt-8 divide-y divide-line border-t border-line">
+      <div class="mt-6 divide-y divide-line border-t border-line">
         {
-          principles.map((principle) => (
-            <div class="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-6 py-8">
-              <div class="font-mono text-sm text-muted">{principle.n}</div>
+          theses.map((item) => (
+            <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-5 py-7">
+              <div class="font-mono text-sm text-muted">{item.n}.</div>
               <div>
                 <h3 class="font-serif text-lg font-bold leading-snug">
-                  {principle.title}
+                  {item.title}
                 </h3>
-                <p class="mt-3 font-reading leading-relaxed text-muted">
-                  {principle.body}
+                <p class="mt-2.5 font-reading leading-relaxed text-muted">
+                  {item.body}
                 </p>
               </div>
             </div>
@@ -139,53 +137,44 @@ const subjects = [
       </div>
     </section>
 
-    {/* Research pillars */}
-    <section class="border-b border-line py-14">
+    {/* Open Questions */}
+    <section class="border-b border-line py-12">
       <h2 class="font-serif text-xl font-bold md:text-2xl">
-        Core Research Pillars
+        III. Standing Research Questions
       </h2>
-      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
+      <p class="mt-4 font-reading leading-relaxed text-muted">
+        Entries indexed in the archive bear directly on the four empirical and
+        conceptual problems below.
+      </p>
+      <div class="mt-6 border-t border-line">
         {
-          pillars.map((pillar) => (
-            <div class="border border-line p-6">
-              <h3 class="font-serif text-base font-bold leading-snug">
-                {pillar.title}
-              </h3>
-              <p class="mt-3 font-reading text-sm leading-relaxed text-muted">
-                {pillar.body}
-              </p>
+          openQuestions.map((q) => (
+            <div class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-5 border-b border-line py-6">
+              <div class="font-mono text-sm text-muted">{q.n}.</div>
+              <div>
+                <div class="meta-label mb-1.5">{q.area}</div>
+                <p class="font-reading leading-relaxed">{q.question}</p>
+              </div>
             </div>
           ))
         }
       </div>
     </section>
 
-    {/* Call to inquiry */}
-    <section class="border-b border-line py-14">
+    {/* Correspondence */}
+    <section class="py-12">
       <h2 class="font-serif text-xl font-bold md:text-2xl">
-        A Call for Intellectual Inquiry
+        IV. Correspondence and Review
       </h2>
-      <p class="mt-6 font-reading leading-relaxed">
-        Qualiara is not merely a publishing platform; it is an intellectual
-        laboratory designed to pose the most rigorous questions regarding the
-        dual future of human and synthetic cognition. We invite researchers,
-        philosophers, and data scientists to join this effort and contribute
-        toward building a scientific framework that redefines our understanding
-        of mind and existence.
+      <p class="mt-4 font-reading leading-relaxed text-muted">
+        Submissions proposing open-access papers for indexing, errata notices,
+        or analytical essays are handled by editorial email. Review criteria
+        appear on the contact page.
       </p>
-      <div class="mt-8">
-        <a href="/contact" class="btn-sharp">Join the Inquiry</a>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/contact" class="btn-sharp">Submission Guidelines</a>
+        <a href="/research" class="btn-sharp-outline">Browse Research Archive</a>
       </div>
     </section>
-
-    {/* Colophon */}
-    <div class="py-10">
-      <div
-        class="flex flex-col gap-2 border-t border-line pt-6 font-mono text-[11px] leading-relaxed text-muted sm:flex-row sm:items-center sm:justify-between"
-      >
-        <span>Published by Qualiara Research Group</span>
-        <span>Open Access / CC BY 4.0</span>
-      </div>
-    </div>
   </div>
 </Base>

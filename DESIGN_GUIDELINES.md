@@ -45,7 +45,7 @@ Three families, each with a fixed role. Never substitute.
 | Logo & main titles | **Libre Baskerville** (700) | `--font-serif` | `QUALIARA` wordmark, page `<h1>`s, card titles, section headings |
 | Body & reading | **Source Serif 4** (400/600) | `--font-reading` | All long-form prose, essays, paper text, descriptions |
 | UI labels | **Inter** (400–700) | `--font-sans` | Nav links, buttons, list metadata, small interface text |
-| Metadata & citation | **JetBrains Mono** (400/500) | `--font-mono` | DOIs, dates, `QUAL-2026-001` identifiers, TOC, citation blocks, tags |
+| Metadata & citation | **JetBrains Mono** (400/500) | `--font-mono` | DOIs, dates, `R-I` / `E-I` identifiers, TOC, citation blocks, tags |
 
 Fonts are loaded from Google Fonts with `preconnect` in `src/layouts/Base.astro`. Do not add weight the platform does not use.
 
@@ -75,12 +75,13 @@ All counting, ordinal, and enumeration numbers displayed in the interface and ed
   - Archive and essay totals (e.g. `I entry`, `III essays`) via `toRoman()` in `src/utils/format.ts`
   - Reading-time minute counts (e.g. `II min read`) via `toRoman()`
   - Manifesto principles and indexed structural lists (`I`, `II`, `III`, not `01`, `02`, `03`)
+  - Archive entry identifiers (`R-I`, `R-II`, `E-I`, `E-II`)
   - Numbered section headings inside papers and essays (`## I.`, `## II.`, `## III.`, …)
   - Ordered lists (`<ol>` uses `list-style: upper-roman;` in `src/styles/global.css`)
   - Footnote reference superscripts and marginalia index labels (handled automatically by `src/plugins/rehype-marginalia.js`)
 - **Keep Arabic numerals for:**
   - Dates, calendar years, and timestamps (e.g. `December 23, 2026`, `1949`)
-  - Canonical identifiers, DOIs, URLs, and licence versions (`QUAL-2026-001`, `QUAL-ESSAY-001`, `QUAL-MANIFESTO-001`, `CC BY 4.0`, `EIM-1`)
+  - DOIs, URLs, model numbers, and licence versions (`CC BY 4.0`, `EIM-1`, `arXiv:2601.01828`)
   - Empirical measurements, statistics, and technical quantities cited inside prose or tables (e.g. `15,000 messages`, `638,976 parameters`, `40%`)
 
 ---
@@ -93,7 +94,7 @@ Used by `src/layouts/Archive.astro` on `/research/[id]`.
 
 ```
 ┌──────────────────────────────────────────────────────┐
-│  QUAL-ID · [Curated Paper] · [Source]                │
+│  R-I · [Curated Paper] · [Source]                    │
 │  Paper title (Libre Baskerville, up to 5xl)          │
 ├──────────┬───────────────────────────────────────────┤
 │ Metadata Grid (AUTHORS · AFFILIATIONS · DATE · DOI)  │
@@ -210,7 +211,7 @@ Replace them in the Markdown files under `src/content/`. Never edit built HTML i
 
 ### 3.3 Adding an external curated paper
 
-Create `src/content/papers/QUAL-2026-004.md` using this template:
+Create `src/content/papers/r-v.md` using this template:
 
 ```md
 ---
@@ -219,12 +220,12 @@ authors: ["Author One", "Author Two"]
 affiliations: ["University of Example", "Institute of Placeholder"]
 publishedDate: 2026-09-01          # ISO date
 source: "arXiv"                     # or "Stanford HAI", "Nature", etc.
-doi: "10.1234/example.2026.004"     # optional if no DOI exists
-sourceUrl: "https://arxiv.org/abs/2610.00004"
-qualId: "QUAL-2026-004"             # MANDATORY format: QUAL-YYYY-NNN
+doi: "10.1234/example.2026.005"     # optional if no DOI exists
+sourceUrl: "https://arxiv.org/abs/2610.00005"
+qualId: "R-V"                       # MANDATORY format: R-I, R-II, R-III, …
 tags: ["Philosophy of Mind", "Neuro-AI"]
 abstract: "One-paragraph abstract, verbatim or lightly summarised."
-qualiarasTake: "Qualiara's editorial framing — why this matters for consciousness research."
+qualiarasTake: "Qualiara's editorial framing explaining why this matters for consciousness research."
 featured: false                     # set true for exactly ONE paper at a time
 ---
 
@@ -238,7 +239,7 @@ Placeholder or reproduced abstract body.
 
 Rules:
 
-- **QUAL-ID format is `QUAL-YYYY-NNN`**, zero-padded, sequential within the calendar year. The schema in `src/content/config.ts` enforces this with a regex — the build fails on a malformed ID.
+- **Paper ID format is `R-` followed by an uppercase Roman numeral (`R-I`, `R-II`, `R-III`, …)**, sequential across the archive. The schema in `src/content/config.ts` enforces `/^R-[IVXLCDM]+$/` and fails the build on malformed IDs.
 - `##` and `###` headings become the sticky TOC automatically. Use `##` for major sections.
 - The *Qualiara's Take* box, the metadata grid, and the "Read Full Paper at Source" button are rendered by `Archive.astro` from frontmatter — do not hand-write them in the Markdown.
 - Link only to **open-access** sources. This is an editorial rule, not a technical one, and it is non-negotiable.
@@ -246,14 +247,14 @@ Rules:
 
 ### 3.4 Adding an internal essay
 
-Create `src/content/essays/essay-004.md`:
+Create `src/content/essays/e-iv.md`:
 
 ```md
 ---
 title: "Essay Title"
 category: "Editorial"               # one of: Editorial | Thought Experiment | Topic Primer
 publishedDate: 2026-09-01
-qualId: "QUAL-ESSAY-004"            # MANDATORY format: QUAL-ESSAY-NNN
+qualId: "E-IV"                       # MANDATORY format: E-I, E-II, E-III, …
 excerpt: "One-sentence summary used on cards and in the RSS feed."
 featured: false
 ---
@@ -265,7 +266,7 @@ Body in Markdown. Footnotes become marginalia automatically:[^1]
 
 Rules:
 
-- **QUAL-ID format is `QUAL-ESSAY-NNN`**, zero-padded, sequential.
+- **Essay ID format is `E-` followed by an uppercase Roman numeral (`E-I`, `E-II`, `E-III`, …)**, sequential across essays. The schema enforces `/^E-[IVXLCDM]+$/`.
 - `category` must be one of the three enum values — the schema rejects anything else.
 - Reading time and word count are computed automatically from `entry.body`; never hard-code them.
 - Side marginalia: write standard GFM footnotes (`[^1]` / `[^1]: …`). The `rehype-marginalia` plugin relocates them into the gutter. **Do not** hand-write `<aside class="marginalia">` blocks — they will not be positioned correctly unless they are top-level children of the article grid.
@@ -334,7 +335,7 @@ Copy-paste ready. These are the only sanctioned patterns.
 
 ```html
 <span class="tag-mono">Neuro-AI</span>
-<span class="tag-mono">QUAL-2026-001</span>
+<span class="tag-mono">R-I</span>
 ```
 
 ```css
@@ -389,8 +390,8 @@ See §3.6. Copy buttons read from `data-copy-text` and fall back to `document.ex
 ### 4.6 Card
 
 ```html
-<a href="/research/qual-2026-001" class="flex flex-col border border-line p-6 hover:bg-[#f5f5f1]">
-  <span class="font-mono text-[11px] tracking-widest text-muted">QUAL-2026-001</span>
+<a href="/research/r-i" class="flex flex-col border border-line p-6 hover:bg-[#f5f5f1]">
+  <span class="font-mono text-[11px] tracking-widest text-muted">R-I</span>
   <h3 class="mt-4 font-serif text-xl font-bold">Paper title</h3>
   <p class="mt-3 font-reading text-sm text-muted">Summary…</p>
 </a>
@@ -453,13 +454,14 @@ Key facts:
 
 Before any entry goes live, confirm:
 
-- [ ] QUAL-ID matches its format (`QUAL-YYYY-NNN` / `QUAL-ESSAY-NNN`) and is unique
+- [ ] Entry ID matches its format (`R-I`, `R-II` / `E-I`, `E-II`) and is unique
 - [ ] All `[Placeholder …]` markers and "Placeholder" sentences replaced
 - [ ] DOI/source URL resolves to an open-access version
 - [ ] *Qualiara's Take* present on every curated paper
 - [ ] Evidential tier of every phenomenal claim is defensible (functional / structural / phenomenal)
 - [ ] Footnotes, if any, are real GFM footnotes (not hand-written asides)
 - [ ] All counting, section, list, principle, reading-time, and footnote numbers use uppercase Roman numerals (`I`, `II`, `III`, …)
+- [ ] Zero em-dashes (`—`), zero negative parallelisms (`not X, but Y` / `neither X nor Y`), and zero kill-list AI buzzwords (see §8)
 - [ ] `npm run build` passes with zero errors and warnings
 
 ---
@@ -477,3 +479,72 @@ Before any entry goes live, confirm:
 | Editing files in `dist/` | Edit `src/`, rebuild |
 | Closed-access source links | Open-access only |
 | Arabic numerals for counting/enumeration (`01`, `## 1.`, decimal `<ol>`) | Uppercase Roman numerals (`I`, `II`, `III`, …) via `toRoman()` and `upper-roman` |
+| Em-dashes (`—`), negative parallelisms, and AI buzzwords (§8) | Direct academic prose with periods, commas, colons, or parentheses |
+
+---
+
+## 8. Anti-AI Writing & Editorial Voice Contract
+
+All copy published on Qualiara (UI labels, meta descriptions, papers, essays, and institutional pages) must follow a **direct, dry academic voice** free of the linguistic and statistical markers catalogued in:
+
+- *Wikipedia: Signs of AI writing*
+- *Ritner Digital: The Phrases That Give Away AI Writing*
+- *Wikipedia: Artificial intelligence content detection*
+
+This contract is **mandatory** on every future edit, article, or page update.
+
+### 8.1 Zero Em-Dashes (`—`)
+
+- **Do not use em-dashes (`—`, `&mdash;`, `&#8212;`) anywhere in site copy, titles, metadata, or prose.**
+- Replace em-dashes with periods, commas, colons (`:`), semicolons (`;`), parentheses, or `|` / `·` in title separators.
+- Use `to` (or plain hyphens in numeric tags) instead of en-dashes (`–`) in prose ranges (e.g., `December 17 to 19, 2026`).
+
+### 8.2 Zero Negative Parallelisms
+
+Do **not** construct antithetical balance frames to sound incisive. Banned structures include:
+
+- `It is not just X, it is Y` / `not only X, but also Y`
+- `not merely X; it is Y` / `not simply X, rather Y`
+- `not whether X, but whether Y`
+- `neither X nor Y`
+
+State what the thing *is* directly in a plain declarative sentence.
+
+### 8.3 Banned Vocabulary (Kill List)
+
+Avoid inflated, glossy, or statistically over-represented LLM vocabulary. Replace with plain, concrete academic terms or delete the word outright:
+
+- **Nouns & metaphors:** `delve`, `tapestry`, `realm`, `landscape`, `testament`, `beacon`, `cornerstone`, `bedrock`, `synergy`, `intersection`, `threshold`, `crossroads`, `game-changer`, `bridge` (as a metaphor)
+- **Adjectives:** `pivotal`, `paramount`, `vital`, `crucial`, `multifaceted`, `intricate`, `meticulous`, `robust`, `seamless`, `holistic`, `vibrant`, `unprecedented`, `vivid`
+- **Verbs:** `underscore`, `leverage`, `harness`, `unlock`, `unleash`, `elevate`, `foster`, `showcase`, `utilize`, `facilitate`, `commence`, `embark`, `boasts`
+
+### 8.4 Banned Filler & Template Phrases
+
+- `In today's fast-paced...` / `In an era of...`
+- `It is important to note that...` / `It is worth noting...`
+- `Plays a pivotal/crucial/vital role`
+- `In conclusion` / `In summary` / `Ultimately`
+- `Let's dive in`
+- `From X to Y` (sweeping range cliché)
+- `Whether you are A or B` (generic audience hook)
+
+### 8.5 Structure, Rhythm, Perplexity & Burstiness
+
+Automated detection literature highlights two core statistical signals of machine-generated prose: **low perplexity** (every word is the safest, highest-probability continuation) and **low burstiness** (every sentence falls into the same medium length and cadence).
+
+1. **Vary sentence length deliberately.** Pair short, blunt sentences (5 to 10 words) with longer analytical sentences (20 to 30+ words) when the argument warrants it.
+2. **Break the rule of three.** Do not group adjectives, claims, or examples into symmetrical threes in paragraph after paragraph. Use two, four, or a single exact item according to the evidence.
+3. **Avoid symmetrical summary closers.** End a section when the argument ends. Do not tack on a neat, inspirational closing sentence or dramatic metaphor.
+4. **Use descriptive section titles.** Prefer concrete labels over generic templates such as `Conclusion` or `Why This Matters`.
+5. **Prefer specifics over puffery.** Cite exact dates, counts, names, parameters, and source documents instead of asserting importance or magnitude.
+6. **Avoid rigid bold-lead bullet walls** when two plain prose sentences carry the thought more clearly.
+
+### 8.6 Pre-Publish Text Audit
+
+Before finishing any text or content edit, scan `src/` for regressions:
+
+```bash
+grep -rnIE '—|&mdash;|&#8212;|\b(delve|tapestry|realm|landscape|testament|beacon|cornerstone|bedrock|pivotal|paramount|vital|crucial|underscore|multifaceted|intricate|meticulous|robust|seamless|holistic|leverage|harness|unlock|unleash|elevate|foster|showcase|game-changer|utilize|facilitate|commence|synergy|embark|vibrant|boasts|unprecedented|intersection|threshold|crossroads|in conclusion|in summary|not just|not only|not merely|not simply|neither .* nor)\b' src/content/ src/pages/ src/consts.ts src/components/ src/layouts/
+```
+
+The audit must return zero matches in published prose and rendered copy.

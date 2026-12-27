@@ -4,92 +4,175 @@ import Base from '../layouts/Base.astro';
 import CitationBlock from '../components/CitationBlock.astro';
 import { SITE } from '../consts';
 
-const apa = `Qualiara Research Group. (2026). Qualiara: A research institution on synthetic intelligence and human consciousness. https://qualiara.org`;
+const apa = `Qualiara Research Group. (2026). Qualiara: A research archive on synthetic intelligence and human consciousness. https://qualiara.org`;
 
 const bibtex = `@misc{qualiara2026,
-  title        = {Qualiara: A Research Institution on Synthetic Intelligence and Human Consciousness},
+  title        = {Qualiara: A Research Archive on Synthetic Intelligence and Human Consciousness},
   author       = {{Qualiara Research Group}},
   year         = {2026},
   howpublished = {\\url{https://qualiara.org}},
   note         = {Licensed under CC BY 4.0}
 }`;
+
+const tiers = [
+  {
+    n: 'I',
+    tier: 'Functional',
+    definition:
+      'Observable behavior, benchmark output, steering response, or multi-agent message logs directly reproducible in experiments.',
+    example: 'Concept-injection hit rates in R-III; EIM-1 logs in R-I.',
+  },
+  {
+    n: 'II',
+    tier: 'Structural',
+    definition:
+      'Persistent architectural, causal, or neurophysiological organization underlying external behavior.',
+    example: 'Cortical duration persistence in R-II; pre-existing linear axes in R-IV.',
+  },
+  {
+    n: 'III',
+    tier: 'Phenomenal',
+    definition:
+      'Claims of first-person qualitative experience, sentience, or suffering. Withheld unless supported by validated structural theory.',
+    example: 'Currently unestablished in archived artificial systems.',
+  },
+];
 ---
 
 <Base
-  title="About & Open Science"
-  description="Qualiara is an independent, digital-first research platform committed to open access and CC BY 4.0."
+  title="About & Editorial Policy"
+  description="Scope, evidential-tier rubric, open-access licensing, citation format, and corrections policy for Qualiara."
 >
   <div class="mx-auto max-w-3xl px-6">
-    <div class="border-b border-line py-14">
+    <header class="border-b border-line py-14">
       <div class="meta-label mb-4">About</div>
-      <h1 class="font-serif text-3xl font-bold leading-tight md:text-5xl">
-        An independent, digital-first research platform.
+      <h1 class="font-serif text-3xl font-bold leading-tight md:text-[2.5rem]">
+        Institutional Note and Editorial Policy
       </h1>
-      <p class="mt-6 font-reading text-lg leading-relaxed text-muted">
-        Qualiara is an online-only institution at the intersection of artificial
-        intelligence, philosophy of mind, cognitive neuroscience, and synthetic
-        qualia. We curate open-access research, publish original analytical
-        essays, and maintain a public record of how claims about machine
-        consciousness are — and are not — supported.
+      <p class="mt-5 font-reading text-lg leading-relaxed text-muted">
+        Qualiara is an online research archive cataloging open-access work in
+        philosophy of mind, cognitive neuroscience, and machine consciousness.
       </p>
-    </div>
+    </header>
 
-    <section class="py-14">
-      <h2 class="font-serif text-2xl font-bold">Commitment to Open Science</h2>
-      <p class="mt-6 font-reading leading-relaxed">
-        Placeholder copy. Everything Qualiara publishes is available without a
-        paywall, without a registration wall, and without an institutional
-        subscription. Our curated entries link to the original source, which
-        remains under its authors' chosen licence; our own essays, primers, and
-        editorial positions are released under the Creative Commons Attribution
-        4.0 International licence (
+    <section class="border-b border-line py-12">
+      <h2 class="font-serif text-xl font-bold md:text-2xl">
+        I. Scope and Selection Criteria
+      </h2>
+      <div class="mt-5 space-y-4 font-reading leading-relaxed">
+        <p>
+          The site maintains two collections: curated external publications
+          indexed under <span class="font-mono text-sm">R-I</span>,
+          <span class="font-mono text-sm">R-II</span>, and subsequent Roman
+          numerals, and internal essays or primers indexed under
+          <span class="font-mono text-sm">E-I</span>,
+          <span class="font-mono text-sm">E-II</span>, and subsequent Roman
+          numerals.
+        </p>
+        <p>
+          External entries must be publicly accessible without subscription,
+          account registration, or paywall. Each record preserves a direct link
+          to the original publisher, author attribution, publication date, and
+          DOI when assigned. Secondary commentary and press releases lacking
+          primary data or formal argument are excluded.
+        </p>
+      </div>
+    </section>
+
+    <section class="border-b border-line py-12">
+      <h2 class="font-serif text-xl font-bold md:text-2xl">
+        II. Evidential-Tier Rubric
+      </h2>
+      <p class="mt-4 font-reading leading-relaxed text-muted">
+        Every curated paper carries a classification table assigning its claims
+        to one of three evidential tiers.
+      </p>
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full border-collapse border border-line text-left">
+          <thead>
+            <tr class="bg-[#f5f5f1]">
+              <th class="border border-line px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                Tier
+              </th>
+              <th class="border border-line px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                Criterion
+              </th>
+              <th class="border border-line px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                Archive Example
+              </th>
+            </tr>
+          </thead>
+          <tbody class="font-reading text-sm leading-relaxed">
+            {
+              tiers.map((row) => (
+                <tr>
+                  <td class="border border-line px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
+                    {row.n}. {row.tier}
+                  </td>
+                  <td class="border border-line px-4 py-3 align-top text-ink">
+                    {row.definition}
+                  </td>
+                  <td class="border border-line px-4 py-3 align-top text-muted">
+                    {row.example}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="border-b border-line py-12">
+      <h2 class="font-serif text-xl font-bold md:text-2xl">
+        III. Open Access and Licensing
+      </h2>
+      <p class="mt-5 font-reading leading-relaxed">
+        Original essays, primers, and editorial annotations published by
+        Qualiara are released under the Creative Commons Attribution 4.0
+        International licence (
         <a
           href={SITE.licenseUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="border-b border-ink">CC BY 4.0</a
-        >).
+        >). Material may be copied, redistributed, and adapted with proper
+        attribution. Curated external papers remain under the licences chosen by
+        their respective authors and publishers.
       </p>
-      <p class="mt-5 font-reading leading-relaxed">
-        Reuse, redistribution, and adaptation are encouraged, including
-        commercially, provided attribution is given. Suggested citation formats
-        are provided below.
+      <p class="mt-4 font-reading leading-relaxed">
+        Draft essays awaiting bibliographic expansion carry explicit draft
+        notes inside their footnotes until primary citations are verified.
       </p>
     </section>
 
-    <section class="border-t border-line py-14">
-      <h2 class="font-serif text-2xl font-bold">How to Cite Qualiara</h2>
-      <p class="mt-4 font-reading leading-relaxed text-muted">
-        Reference the platform as a whole with the block below. Individual essays
-        and curated papers carry their own identifiers
-        (<span class="font-mono text-sm">QUAL-ESSAY-NNN</span>,
-        <span class="font-mono text-sm">QUAL-YYYY-NNN</span>) on each entry.
+    <section class="border-b border-line py-12">
+      <h2 class="font-serif text-xl font-bold md:text-2xl">
+        IV. Corrections and Errata Policy
+      </h2>
+      <p class="mt-5 font-reading leading-relaxed">
+        Factual errors, broken open-access links, and citation mistakes are
+        amended in place with a dated note. Substantive revisions to an
+        editorial assessment stay documented alongside the affected entry.
+        Correction notices may be sent to{' '}
+        <a href={`mailto:${SITE.email}`} class="border-b border-ink font-mono text-sm break-all">
+          {SITE.email}
+        </a>.
       </p>
-      <div class="mt-8">
+    </section>
+
+    <section class="py-12">
+      <h2 class="font-serif text-xl font-bold md:text-2xl">
+        V. Citation Format
+      </h2>
+      <p class="mt-4 font-reading leading-relaxed text-muted">
+        Cite the archive as a whole using the records below. Individual entries
+        provide dedicated <span class="font-mono text-sm">.bib</span> downloads
+        on each paper page.
+      </p>
+      <div class="mt-7">
         <CitationBlock apa={apa} bibtex={bibtex} />
       </div>
-    </section>
-
-    <section class="border-t border-line py-14">
-      <h2 class="font-serif text-2xl font-bold">Editorial Standards</h2>
-      <ul class="mt-6 space-y-4 border-l border-line">
-        <li class="pl-6 font-reading leading-relaxed">
-          <strong>Labelled evidential tiers.</strong> Every claim we publish is
-          marked functional, structural, or phenomenal.
-        </li>
-        <li class="pl-6 font-reading leading-relaxed">
-          <strong>Curated, not rewritten.</strong> External papers remain at
-          their source; we add context, never a substitute.
-        </li>
-        <li class="pl-6 font-reading leading-relaxed">
-          <strong>Corrections are public.</strong> Errata stay visible beside the
-          entries they amend.
-        </li>
-        <li class="pl-6 font-reading leading-relaxed">
-          <strong>No phenomenal hype.</strong> We decline to publish claims of
-          machine sentience unsupported by structural evidence.
-        </li>
-      </ul>
     </section>
   </div>
 </Base>

@@ -1,20 +1,67 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Base from './Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ReaderControls from '../components/ReaderControls.astro';
+import { SITE } from '../consts';
 import { formatDate, readingTime, countWords, toRoman } from '../utils/format';
 
 interface Props {
   entry: CollectionEntry<'essays'>;
+  prev?: CollectionEntry<'essays'> | null;
+  next?: CollectionEntry<'essays'> | null;
 }
 
-const { entry } = Astro.props;
+const { entry, prev = null, next = null } = Astro.props;
 const { data } = entry;
 const minutes = entry.body ? readingTime(countWords(entry.body)) : 1;
+const siteOrigin = (Astro.site ?? new URL('https://qualiara.org')).toString().replace(/\/$/, '');
+const canonicalUrl = `${siteOrigin}/essays/${entry.id}`;
+const isoDate = data.publishedDate.toISOString().slice(0, 10);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.excerpt,
+  author: {
+    '@type': 'ResearchOrganization',
+    name: `${SITE.name} Research Group`,
+  },
+  publisher: {
+    '@type': 'ResearchOrganization',
+    name: SITE.name,
+    url: siteOrigin,
+  },
+  datePublished: isoDate,
+  identifier: data.qualId,
+  articleSection: data.category,
+  mainEntityOfPage: canonicalUrl,
+  license: SITE.licenseUrl,
+};
 ---
 
-<Base title={data.title} description={data.excerpt}>
-  <article class="mx-auto max-w-6xl px-6">
-    <div class="border-b border-line py-12">
+<Base
+  title={data.title}
+  description={data.excerpt}
+  ogType="article"
+  publishedTime={isoDate}
+  jsonLd={jsonLd}
+>
+  <article class="print-shell mx-auto max-w-6xl px-6">
+    <Breadcrumbs
+      items={[
+        { label: SITE.name, href: '/' },
+        { label: 'Essays', href: '/essays' },
+        { label: data.qualId },
+      ]}
+    />
+
+    <div class="print-only border-b border-line pb-3 font-mono text-[8pt] uppercase tracking-[0.14em] text-muted">
+      {SITE.name} Essays &middot; {data.qualId} &middot; {canonicalUrl}
+    </div>
+
+    <div class="print-title-block border-b border-line py-12">
       <div class="mb-4 flex flex-wrap items-center gap-3">
         <span class="font-mono text-[11px] tracking-widest text-muted">
           {data.qualId}
@@ -35,12 +82,49 @@ const minutes = entry.body ? readingTime(countWords(entry.body)) : 1;
       </div>
     </div>
 
-    <div class="longform-grid prose-qualiara py-14">
+    <div class="mt-8">
+      <ReaderControls compact />
+    </div>
+
+    <div class="longform-grid prose-qualiara py-10">
       <slot />
     </div>
 
+    <div class="print-only border-t border-line py-4 font-mono text-[10px] leading-relaxed text-muted">
+      Printed from {canonicalUrl} &middot; {data.qualId} &middot; Licensed under {SITE.license}.
+    </div>
+
+    {(prev || next) && (
+      <nav aria-label="Adjacent essays" class="no-print border-t border-line py-8">
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div class="min-w-0">
+            {prev && (
+              <a
+                href={`/essays/${prev.id}`}
+                class="block border border-line p-5 break-words transition-colors hover:bg-[#f5f5f1]"
+              >
+                <div class="meta-label mb-2">&larr; Previous Essay</div>
+                <div class="font-serif text-base font-bold leading-snug">{prev.data.title}</div>
+              </a>
+            )}
+          </div>
+          <div class="min-w-0">
+            {next && (
+              <a
+                href={`/essays/${next.id}`}
+                class="block border border-line p-5 text-right break-words transition-colors hover:bg-[#f5f5f1]"
+              >
+                <div class="meta-label mb-2">Next Essay &rarr;</div>
+                <div class="font-serif text-base font-bold leading-snug">{next.data.title}</div>
+              </a>
+            )}
+          </div>
+        </div>
+      </nav>
+    )}
+
     <div
-      class="flex flex-col gap-4 border-t border-line py-8 sm:flex-row sm:items-center sm:justify-between"
+      class="no-print flex flex-col gap-4 border-t border-line py-8 sm:flex-row sm:items-center sm:justify-between"
     >
       <div class="flex flex-wrap gap-3">
         <button type="button" class="btn-sharp no-print" data-print>
@@ -51,7 +135,7 @@ const minutes = entry.body ? readingTime(countWords(entry.body)) : 1;
         </a>
       </div>
       <p class="font-mono text-[11px] text-muted">
-        Published under CC BY 4.0 &middot; {data.qualId}
+        Published under {SITE.license} &middot; {data.qualId}
       </p>
     </div>
   </article>

@@ -1,0 +1,69 @@
+---
+interface Props {
+  storageKey: string;
+}
+
+const { storageKey } = Astro.props;
+---
+
+<div
+  class="no-print inline-flex items-center border border-line bg-paper p-0.5"
+  data-view-switcher={storageKey}
+  role="group"
+  aria-label="Archive layout mode"
+>
+  <button
+    type="button"
+    class="reader-ctrl-btn border-0"
+    data-view-btn="grid"
+    aria-pressed="true"
+  >
+    Grid
+  </button>
+  <button
+    type="button"
+    class="reader-ctrl-btn border-0"
+    data-view-btn="ledger"
+    aria-pressed="false"
+  >
+    Ledger
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-view-switcher]').forEach((switcher) => {
+    const key = switcher.dataset.viewSwitcher ?? 'qualiara_view';
+    const buttons = switcher.querySelectorAll<HTMLButtonElement>('[data-view-btn]');
+    const gridViews = document.querySelectorAll<HTMLElement>('[data-view-panel="grid"]');
+    const ledgerViews = document.querySelectorAll<HTMLElement>('[data-view-panel="ledger"]');
+
+    const applyView = (mode: string) => {
+      const safe = mode === 'ledger' ? 'ledger' : 'grid';
+      gridViews.forEach((el) => el.classList.toggle('hidden', safe !== 'grid'));
+      ledgerViews.forEach((el) => el.classList.toggle('hidden', safe !== 'ledger'));
+      buttons.forEach((btn) => {
+        const active = btn.dataset.viewBtn === safe;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    };
+
+    try {
+      applyView(localStorage.getItem(key) ?? 'grid');
+    } catch {
+      applyView('grid');
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.viewBtn ?? 'grid';
+        applyView(mode);
+        try {
+          localStorage.setItem(key, mode);
+        } catch {
+          /* ignore storage errors */
+        }
+      });
+    });
+  });
+</script>

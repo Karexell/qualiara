@@ -61,11 +61,22 @@ Authoritative contract: **`DESIGN_GUIDELINES.md`** (root). Non-negotiables:
 
 ## Content model
 
-- Papers: `src/content/papers/*.md` — `qualId` must match `QUAL-YYYY-NNN`
-- Essays: `src/content/essays/*.md` — `qualId` must match `QUAL-ESSAY-NNN`, `category` ∈ {Editorial, Thought Experiment, Topic Primer}
+- Papers: `src/content/papers/*.md` — `qualId` must match `R-<ROMAN>` (`R-I`, `R-II`, …)
+- Essays: `src/content/essays/*.md` — `qualId` must match `E-<ROMAN>` (`E-I`, `E-II`, …), `category` ∈ {Editorial, Thought Experiment, Topic Primer}
 - Both are schema-validated in `src/content/config.ts`; a bad ID or category fails the build.
 - Footnotes in essays become right-margin marginalia automatically via `src/plugins/rehype-marginalia.js`. Never hand-write `<aside class="marginalia">`.
 
+## Editorial & anti-AI writing standards
+
+Every text edit, new paper, essay, or UI string must follow **`DESIGN_GUIDELINES.md` §8**:
+
+- Direct, dry academic tone with varied sentence length (high burstiness) and specific facts.
+- **Zero em-dashes (`—`)** anywhere in copy, titles, or metadata.
+- **Zero negative parallelisms** (`not just X, it is Y`, `not only X but Y`, `not merely`, `neither X nor Y`).
+- **Zero kill-list buzzwords** (`delve`, `tapestry`, `pivotal`, `landscape`, `intersection`, `unprecedented`, `bedrock`, `paramount`, `vital`, `robust`, `seamless`, etc.).
+- Run the §8.6 regex audit across `src/` after any copy edit to verify zero matches.
+- Use uppercase Roman numerals (`I`, `II`, `III`, …) for all counting and enumeration (`DESIGN_GUIDELINES.md` §1.6).
+
 ## Verification
 
-Before finishing work: `astro check` must report 0 errors, `astro build` must succeed, and all 14 routes must return 200 from the preview server.
+Before finishing work: `astro check` must report 0 errors, `astro build` must succeed, and all routes must return 200 from the preview server.
